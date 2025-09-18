@@ -1,0 +1,65 @@
+/* admin-navbar.component.css */
+.navbar {
+  display: flex;
+  justify-content: space-between; /* pushes left and right sides apart */
+  align-items: center;
+  background: #0d1b3d;
+  padding: 12px 30px;
+  color: #fff;
+  font-family: 'Poppins', sans-serif;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* Left side */
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.navbar-left .logo {
+  font-weight: bold;
+  font-size: 1.4rem;
+  color: #fff;
+}
+
+.navbar-left a {
+  text-decoration: none;
+  color: #fff;
+  font-weight: 500;
+  padding-bottom: 3px;
+  transition: color 0.3s, border-bottom 0.3s;
+}
+
+.navbar-left a.active,
+.navbar-left a:hover {
+  color: #ffd166;
+  border-bottom: 2px solid #ffd166;
+}
+
+/* Right side */
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.navbar-right .admin-name {
+  font-weight: 500;
+}
+
+.navbar-right button {
+  background: #e63946;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  color: #fff;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.navbar-right button:hover {
+  background: #d62828;
+  transform: translateY(-1px);
+}

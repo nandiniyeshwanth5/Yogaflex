@@ -1,0 +1,36 @@
+
+
+<section class="booking-container">
+  <div class="booking-form">
+    <form (ngSubmit)="onSubmit()">
+      <label for="trainer">Choose Trainer</label>
+      <select id="trainer" [(ngModel)]="trainer" name="trainer" required>
+        <option value="">Select a trainer</option>
+        <option value="Arjun Mehta - Morning Yoga">Arjun Mehta - Morning Yoga</option>
+        <option value="Ananya Sharma - Power Yoga">Ananya Sharma - Power Yoga</option>
+        <option value="Ravikumar - Meditation">Ravikumar - Meditation</option>
+      </select>
+
+      <label for="slot">Choose Time Slot</label>
+      <select id="slot" [(ngModel)]="slot" name="slot" required>
+        <option value="">Select a slot</option>
+        <option value="6:00 AM - 7:00 AM">6:00 AM - 7:00 AM</option>
+        <option value="7:00 AM - 8:00 AM">7:00 AM - 8:00 AM</option>
+        <option value="8:00 AM - 9:00 AM">8:00 AM - 9:00 AM</option>
+        <option value="6:00 PM - 7:00 PM">6:00 PM - 7:00 PM</option>
+      </select>
+
+      <button type="submit" class="btn">Confirm Booking</button>
+    </form>
+  </div>
+
+  <div class="info">
+    <h3>Why Book with YogaFlex?</h3>
+    <p>
+      Real-time slot availability with instant booking. Stay consistent with your yoga practice 
+      by reserving your spot in advance. Get access to certified trainers and flexible timings 
+      that suit your schedule.
+    </p>
+  </div>
+</section>
+

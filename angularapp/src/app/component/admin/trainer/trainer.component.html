@@ -1,0 +1,38 @@
+<div class="trainer-container">
+  <h2>Trainers Management</h2>
+
+  <!-- Add Trainer Form -->
+  <div class="add-form">
+    <input type="text" placeholder="Name" [(ngModel)]="newTrainer.name" />
+    <input type="text" placeholder="Specialty" [(ngModel)]="newTrainer.specialty" />
+    <input type="number" placeholder="Experience (years)" [(ngModel)]="newTrainer.experience" />
+
+    <button (click)="addTrainer()">Add Trainer</button>
+  </div>
+
+  <!-- Trainers Table -->
+  <table *ngIf="trainers.length > 0" class="trainer-table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Name</th>
+        <th>Specialty</th>
+        <th>Experience</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let t of trainers; index as i">
+        <td>{{ i + 1 }}</td>
+        <td>{{ t.name }}</td>
+        <td>{{ t.specialty }}</td>
+        <td>{{ t.experience }} years</td>
+        <td>
+          <button (click)="deleteTrainer(i)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p *ngIf="trainers.length === 0">No trainers added yet.</p>
+</div>

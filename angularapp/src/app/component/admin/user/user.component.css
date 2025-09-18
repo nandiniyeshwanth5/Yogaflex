@@ -1,0 +1,36 @@
+.users-container {
+  padding: 20px;
+}
+
+.users-container h2 {
+  color: #0d1b3d;
+  margin-bottom: 20px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+th, td {
+  padding: 12px 15px;
+  text-align: left;
+}
+
+th {
+  background: #0d1b3d;
+  color: #fff;
+}
+
+tr:nth-child(even) {
+  background: #f4f6f9;
+}
+
+tr:hover {
+  background: #00c6ff;
+  color: #0d1b3d;
+  cursor: pointer;
+}

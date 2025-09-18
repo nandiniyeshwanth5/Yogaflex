@@ -1,0 +1,66 @@
+.trainer-container {
+  background: #f4f6f9;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.add-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.add-form input {
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  flex: 1;
+}
+
+.add-form button {
+  padding: 8px 16px;
+  background: #0d1b3d;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.add-form button:hover {
+  background: #1b2a5a;
+}
+
+.trainer-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.trainer-table th,
+.trainer-table td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #ccc;
+}
+
+.trainer-table th {
+  background: #0d1b3d;
+  color: #fff;
+}
+
+.trainer-table tr:hover {
+  background: #e2e8f0;
+}
+
+.trainer-table button {
+  padding: 5px 10px;
+  background: #e63946;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.trainer-table button:hover {
+  background: #d62828;
+}

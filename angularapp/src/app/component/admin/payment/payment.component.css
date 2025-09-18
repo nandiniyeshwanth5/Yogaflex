@@ -1,0 +1,76 @@
+.payment-container {
+  padding: 25px;
+  background: #f4f6f9;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.payment-container h2 {
+  color: #0d1b3d;
+  margin-bottom: 10px;
+}
+
+.payment-container p {
+  margin-bottom: 20px;
+  color: #334155;
+}
+
+.payment-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.payment-table th,
+.payment-table td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid #ccc;
+}
+
+.payment-table th {
+  background-color: #0d1b3d;
+  color: #fff;
+}
+
+.payment-table tr:nth-child(even) {
+  background-color: #e2e8f0;
+}
+
+.payment-table tr:hover {
+  background-color: #38bdf8;
+  color: #0f172a;
+  cursor: pointer;
+}
+
+.payment-table button {
+  margin-right: 5px;
+  padding: 5px 10px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.payment-table button:hover {
+  opacity: 0.9;
+}
+
+.payment-table button:nth-child(1) {
+  background-color: #00c853; /* Mark Completed */
+  color: #fff;
+}
+
+.payment-table button:nth-child(2) {
+  background-color: #1976d2; /* View */
+  color: #fff;
+}
+
+.payment-table button:nth-child(3) {
+  background-color: #e53935; /* Refund */
+  color: #fff;
+}
+
+/* Status colors */
+.completed { color: green; font-weight: bold; }
+.pending { color: orange; font-weight: bold; }
+.failed { color: red; font-weight: bold; }
+.refunded { color: purple; font-weight: bold; }

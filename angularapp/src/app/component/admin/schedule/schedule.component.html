@@ -1,0 +1,52 @@
+<div class="schedule-container">
+  <h2>Class Schedule</h2>
+  <p>View and manage yoga classes and time slots.</p>
+
+  <button class="btn-add" (click)="openModal()">+ Add Class</button>
+
+  <table class="schedule-table" *ngIf="schedules.length > 0">
+    <thead>
+      <tr>
+        <th>Time Slot</th>
+        <th>Trainer</th>
+        <th>Class Type</th>
+        <th>Available Seats</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let s of schedules; let i = index">
+        <td>{{ s.time }}</td>
+        <td>{{ s.trainer }}</td>
+        <td>{{ s.classType }}</td>
+        <td>{{ s.seats }}</td>
+        <td>
+          <button (click)="deleteSchedule(i)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Modal -->
+  <div class="modal" *ngIf="showModal">
+    <div class="modal-content">
+      <h3>Add New Class</h3>
+      <label>Time Slot:</label>
+      <input type="text" [(ngModel)]="newSchedule.time" placeholder="e.g., 6:00 AM - 7:00 AM">
+
+      <label>Trainer:</label>
+      <input type="text" [(ngModel)]="newSchedule.trainer" placeholder="Trainer Name">
+
+      <label>Class Type:</label>
+      <input type="text" [(ngModel)]="newSchedule.classType" placeholder="Class Type">
+
+      <label>Available Seats:</label>
+      <input type="number" [(ngModel)]="newSchedule.seats" min="1">
+
+      <div class="modal-actions">
+        <button (click)="addSchedule()">Add</button>
+        <button (click)="closeModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,94 @@
+<header class="navbar glass">
+  <div class="brand">🌿 YogaFlex</div>
+  <nav class="nav-links">
+    <a routerLink="/website">Home</a>
+    <a routerLink="/signup" class="btn-primary">Sign Up</a>
+  </nav>
+</header>
+
+<main class="page-center">
+  <div class="card glass">
+    <h2>Login to YogaFlex</h2>
+    <p>Access your account to book and manage classes.</p>
+
+    <!-- Login Form -->
+    <form class="form" (ngSubmit)="onSubmit()">
+      <div class="input">
+        <input
+          type="text"
+          placeholder="Your full name"
+          [(ngModel)]="fullName"
+          name="fullName"
+          required
+        />
+      </div>
+
+      <div class="input">
+        <input
+          type="tel"
+          placeholder="Phone number"
+          [(ngModel)]="phone"
+          name="phone"
+          required
+        />
+      </div>
+
+      <div class="input">
+        <input
+          type="password"
+          placeholder="Enter password"
+          [(ngModel)]="password"
+          name="password"
+          required
+        />
+      </div>
+
+      <!-- Forgot Password Trigger -->
+      <div class="inline">
+        <span class="helper">Use 8+ chars with letters & numbers.</span>
+        <button type="button" class="link-btn" (click)="openForgotPassword($event)">
+          Forgot password?
+        </button>
+      </div>
+
+      <button class="btn-primary" type="submit">Login</button>
+
+      <div class="helper">
+        Don't have an account?
+        <a routerLink="/signup">Sign Up</a>
+      </div>
+    </form>
+  </div>
+</main>
+
+<!-- Forgot Password Modal -->
+<div class="forgot-password-modal" *ngIf="showForgotPassword" (click)="closeForgotPassword()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h3>Reset Password</h3>
+      <button class="close-btn" (click)="closeForgotPassword()">&times;</button>
+    </div>
+    <div class="modal-body">
+      <p>Enter your email address and we'll send you a link to reset your password.</p>
+      <form (ngSubmit)="onForgotPassword()" #forgotForm="ngForm">
+        <div class="input-group">
+          <label for="resetEmail">Email Address</label>
+          <input
+            type="email"
+            id="resetEmail"
+            name="resetEmail"
+            [(ngModel)]="resetEmail"
+            placeholder="you@company.com"
+            required
+            email
+          />
+        </div>
+        <button class="btn-primary" type="submit">Send Reset Link</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<footer class="footer glass">
+  <p>© 2025 YogaFlex. All rights reserved.</p>
+</footer>

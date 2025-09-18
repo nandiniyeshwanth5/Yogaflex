@@ -1,0 +1,44 @@
+<header class="navbar glass">
+  <div class="brand">🌿 YogaFlex</div>
+  <nav class="nav-links">
+    <a routerLink="/landing" class="btn btn-primary">Home</a>
+    <a routerLink="/features" class="btn btn-primary">Features</a>
+    <a routerLink="/login" class="btn btn-primary">Login</a>
+    <a routerLink="/signup" class="btn btn-primary">Sign Up</a>
+  </nav>
+</header>
+
+<main class="hero">
+  <div class="hero-text glass">
+    <p class="h-eyebrow">FIND YOUR BALANCE</p>
+    <h1 class="h-title">{{ title }}</h1>
+    <p class="h-sub">{{ subtitle }}</p>
+  </div>
+</main>
+
+<section class="trainers">
+  <h2>Meet Our Trainers</h2>
+  <div class="trainer-grid">
+    <div class="trainer-card" *ngFor="let trainer of [
+      {name:'Jane Doe', desc:'Power Yoga Expert | 5 Years Experience'},
+      {name:'John Smith', desc:'Meditation Coach | 3 Years Experience'}
+    ]">
+      <h3>{{ trainer.name }}</h3>
+      <p>{{ trainer.desc }}</p>
+    </div>
+  </div>
+</section>
+
+<section class="user-modules">
+  <h2>Explore Our Modules</h2>
+  <div class="h-actions">
+    <a *ngFor="let module of modules" [routerLink]="['/book', module]" class="btn btn-primary">
+      {{ module }}
+    </a>
+  </div>
+</section>
+
+
+<footer class="footer glass">
+  <p>© 2025 YogaFlex. All rights reserved.</p>
+</footer>

@@ -1,0 +1,91 @@
+/* Booking Page Wrapper */
+:host {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: #0d0d0d; /* Dark background */
+  color: #fff;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Glass Effect Card */
+.glass {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 1rem;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+  padding: 2rem;
+  max-width: 450px;
+  width: 100%;
+  text-align: center;
+}
+
+/* Heading */
+.glass h2 {
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+  color: #4CAF50; /* Green accent */
+}
+
+/* Form Layout */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+/* Labels */
+form label {
+  text-align: left;
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: #ddd;
+}
+
+/* Inputs */
+form input {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  font-size: 1rem;
+}
+
+/* Input Placeholder */
+form input::placeholder {
+  color: #bbb;
+}
+
+/* Button */
+.btn {
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: 0.3s;
+}
+
+.btn-primary {
+  background: #4CAF50;
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: #45a049;
+  transform: translateY(-2px);
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+  .glass {
+    padding: 1.5rem;
+  }
+  .glass h2 {
+    font-size: 1.5rem;
+  }
+}

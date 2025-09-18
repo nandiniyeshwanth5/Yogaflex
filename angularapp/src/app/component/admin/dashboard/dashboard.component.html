@@ -1,0 +1,20 @@
+<div class="dashboard-layout">
+  <!-- Navbar -->
+  <app-admin-navbar></app-admin-navbar>
+
+  <div class="dashboard-body">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <a routerLink="home" routerLinkActive="active">🏠 Dashboard</a>
+      <a routerLink="user" routerLinkActive="active">👤 Users</a>
+      <a routerLink="trainer" routerLinkActive="active">🧘 Trainers</a>
+      <a routerLink="schedule" routerLinkActive="active">📋 Schedule</a>
+      <a routerLink="payment" routerLinkActive="active">💳 Payments</a>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

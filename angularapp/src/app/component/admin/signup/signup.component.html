@@ -1,0 +1,51 @@
+<header class="navbar glass">
+  <div class="brand">🌿 YogaFlex</div>
+  <nav class="nav-links">
+    <a routerLink="/website">Home</a>
+    <a routerLink="/login" class="nav-cta">Login</a>
+  </nav>
+</header>
+
+<main class="page-center">
+  <section class="page-grid wrapper">
+    <div class="card glass">
+      <h2>Create your account</h2>
+      <p>Join YogaFlex to book and manage your classes.</p>
+
+      <form class="form" (ngSubmit)="onSubmit()">
+        <div class="input">
+          <input type="text" placeholder="Full Name" [(ngModel)]="fullName" name="fullName" required />
+        </div>
+        <div class="input">
+          <input type="email" placeholder="Email" [(ngModel)]="email" name="email" required />
+        </div>
+        <div class="input">
+          <input type="tel" placeholder="Phone Number" [(ngModel)]="phone" name="phone" required />
+        </div>
+        <div class="input">
+          <input type="password" placeholder="Password" [(ngModel)]="password" name="password" required />
+        </div>
+        <div class="input">
+          <input type="password" placeholder="Confirm Password" [(ngModel)]="confirmPassword" name="confirmPassword" required />
+        </div>
+
+        <div class="inline">
+          <span class="helper">Use 8+ chars with letters & numbers.</span>
+          <a routerLink="/login">Forgot password?</a>
+        </div>
+
+        <button class="btn-primary" type="submit">Create Account</button>
+        <div class="helper">Already have an account? <a routerLink="/login">Login</a></div>
+      </form>
+    </div>
+
+    <aside class="glass">
+      <h2>You're in good company</h2>
+      <p>YogaFlex provides real-time booking, seamless UI, and a growing community of learners and trainers.</p>
+    </aside>
+  </section>
+</main>
+
+<footer class="footer glass">
+  © 2025 YogaFlex. All rights reserved.
+</footer>
