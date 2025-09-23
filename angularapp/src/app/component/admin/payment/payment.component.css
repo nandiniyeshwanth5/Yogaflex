@@ -1,18 +1,20 @@
 .payment-container {
   padding: 25px;
-  background: #f4f6f9;
-  border-radius: 10px;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  background: rgba(255,255,255,0.06);
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 8px 22px rgba(0,0,0,0.25);
+  color: #eaf1ff;
 }
 
 .payment-container h2 {
-  color: #0d1b3d;
+  color: #eaf1ff;
   margin-bottom: 10px;
 }
 
 .payment-container p {
   margin-bottom: 20px;
-  color: #334155;
+  color: #c7d4f5;
 }
 
 .payment-table {
@@ -25,6 +27,7 @@
   padding: 12px 15px;
   text-align: left;
   border-bottom: 1px solid #ccc;
+  color: #eaf1ff;
 }
 
 .payment-table th {
@@ -33,12 +36,12 @@
 }
 
 .payment-table tr:nth-child(even) {
-  background-color: #e2e8f0;
+  background-color: rgba(255,255,255,0.04);
 }
 
 .payment-table tr:hover {
-  background-color: #38bdf8;
-  color: #0f172a;
+  background-color: rgba(0,198,255,0.18);
+  color: #eaf1ff;
   cursor: pointer;
 }
 

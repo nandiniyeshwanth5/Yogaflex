@@ -3,21 +3,24 @@
 }
 
 .users-container h2 {
-  color: #0d1b3d;
+  color: #eaf1ff;
   margin-bottom: 20px;
 }
 
 table {
   width: 100%;
   border-collapse: collapse;
-  background: #fff;
-  border-radius: 8px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 10px;
   overflow: hidden;
+  color: #eaf1ff;
 }
 
 th, td {
   padding: 12px 15px;
   text-align: left;
+  color: #eaf1ff;
 }
 
 th {
@@ -26,11 +29,11 @@ th {
 }
 
 tr:nth-child(even) {
-  background: #f4f6f9;
+  background: rgba(255,255,255,0.04);
 }
 
 tr:hover {
-  background: #00c6ff;
-  color: #0d1b3d;
+  background: rgba(0,198,255,0.18);
+  color: #eaf1ff;
   cursor: pointer;
 }

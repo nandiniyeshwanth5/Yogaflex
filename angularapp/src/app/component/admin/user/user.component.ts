@@ -55,56 +55,71 @@ import { FormsModule } from '@angular/forms';
   `,
   styles: [`
     .user-container {
-      background: #fff;
+      background: rgba(255,255,255,0.06);
       padding: 20px;
       border-radius: 12px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 8px 22px rgba(0,0,0,0.25);
+      color: #eaf1ff;
     }
     h2 {
       margin-bottom: 15px;
-      color: #0d1b3d;
+      color: #eaf1ff;
     }
     .add-btn {
-      background: #00c6ff;
+      background: linear-gradient(135deg, #18c29c, #2fb07b);
       color: white;
       border: none;
       padding: 8px 14px;
-      border-radius: 6px;
+      border-radius: 8px;
       cursor: pointer;
       margin-bottom: 10px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.25);
     }
-    .add-btn:hover { background: #0099cc; }
+    .add-btn:hover { filter: brightness(1.05); }
     input[type="text"] {
       width: 100%;
-      padding: 8px 12px;
+      padding: 10px 12px;
       margin-bottom: 15px;
-      border: 1px solid #ccc;
-      border-radius: 6px;
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 8px;
+      background: rgba(255,255,255,0.08);
+      color: #eaf1ff;
+      outline: none;
     }
+    input[type="text"]::placeholder { color: #c7d4f5; }
     table {
       width: 100%;
       border-collapse: collapse;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px;
+      overflow: hidden;
+      color: #eaf1ff;
     }
     th, td {
       padding: 12px;
-      border-bottom: 1px solid #eee;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
       text-align: left;
     }
     th {
-      background: #f5f5f5;
+      background: #145a42;
+      color: #ffffff;
     }
+    tbody tr:nth-child(even) { background: rgba(255,255,255,0.04); }
+    tbody tr:hover { background: rgba(0,198,255,0.18); }
     .edit-btn {
       background: #ffc107;
       border: none;
       padding: 6px 10px;
-      border-radius: 5px;
+      border-radius: 6px;
       cursor: pointer;
     }
     .delete-btn {
       background: #dc3545;
       border: none;
       padding: 6px 10px;
-      border-radius: 5px;
+      border-radius: 6px;
       color: white;
       cursor: pointer;
       margin-left: 5px;

@@ -1,18 +1,20 @@
 .schedule-container {
-  background: #f4f6f9;
+  background: rgba(255,255,255,0.06);
   padding: 30px;
-  border-radius: 10px;
-  box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 8px 22px rgba(0,0,0,0.25);
+  color: #eaf1ff;
 }
 
 .schedule-container h2 {
   margin-bottom: 10px;
-  color: #0d1b3d;
+  color: #eaf1ff;
 }
 
 .schedule-container p {
   margin-bottom: 20px;
-  color: #334155;
+  color: #c7d4f5;
 }
 
 .btn-add {
@@ -47,12 +49,12 @@
 }
 
 .schedule-table tr:nth-child(even) {
-  background-color: #e2e8f0;
+  background-color: rgba(255,255,255,0.04);
 }
 
 .schedule-table tr:hover {
-  background-color: #38bdf8;
-  color: #0f172a;
+  background-color: rgba(0,198,255,0.18);
+  color: #eaf1ff;
 }
 
 button {
@@ -73,13 +75,15 @@ button {
 }
 
 .modal-content {
-  background: #fff;
+  background: #0f1c3c;
+  color: #eaf1ff;
   padding: 25px;
-  border-radius: 10px;
+  border-radius: 12px;
   width: 400px;
   display: flex;
   flex-direction: column;
   gap: 10px;
+  border: 1px solid rgba(255,255,255,0.08);
 }
 
 .modal-actions {

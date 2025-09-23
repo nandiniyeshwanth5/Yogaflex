@@ -1,6 +1,4 @@
-/* 🌙 Dark Neon Glass Theme with Black Background & Hero Image */
-
-/* Reset */
+/* ===== Reset ===== */
 * {
   margin: 0;
   padding: 0;
@@ -8,35 +6,31 @@
   font-family: "Poppins", sans-serif;
 }
 
+/* ===== Base Host ===== */
 :host {
   display: block;
   min-height: 100vh;
-
-  /* Black base background */
   background-color: #000;
-
-  /* Hero image + dark overlay */
   background-image:
     linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
     url('/assets/yogaimage.jpeg');
   background-position: center top;
   background-size: 80% auto;
   background-repeat: no-repeat;
-
   color: #fff;
   scroll-behavior: smooth;
 }
 
-/* Glass Effect */
+/* ===== Glass Effect ===== */
 .glass {
   background: rgba(255, 255, 255, 0.07);
   backdrop-filter: blur(20px);
   border-radius: 20px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.6);
   padding: 1.5rem;
 }
 
-/* Navbar */
+/* ===== Navbar ===== */
 .navbar {
   display: flex;
   justify-content: space-between;
@@ -58,7 +52,6 @@
   text-shadow: 0 0 8px #00ffff;
 }
 
-/* Navbar links */
 .nav-links a {
   margin-left: 25px;
   text-decoration: none;
@@ -74,103 +67,48 @@
   opacity: 0.7;
 }
 
-/* CTA button */
 .nav-links a.btn-primary {
   padding: 10px 20px;
   border-radius: 12px;
-  background: linear-gradient(90deg, #00c6ff, #7b2ff7);
   color: #000 !important;
-  font-weight: bold;
-  box-shadow: 0 0 10px #00c6ff, 0 0 20px #7b2ff7;
   -webkit-background-clip: unset;
   -webkit-text-fill-color: unset;
+  font-weight: bold;
+  box-shadow: 0 0 10px #00c6ff, 0 0 20px #7b2ff7;
 }
 
-/* Hero Section */
-.hero {
+/* ===== Call to Action ===== */
+.cta {
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: 75vh;
-  padding: 2rem 10%;
+  padding: 4rem 10%;
   text-align: center;
-  position: relative;
 }
 
-/* Hero overlay for readability */
-.hero::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: rgba(0,0,0,0.3);
-  border-radius: 0 0 20px 20px;
-  pointer-events: none;
+.cta-text {
+  max-width: 700px;
 }
 
-.hero-text {
-  max-width: 650px;
-  position: relative;
-}
-
-.h-eyebrow {
-  letter-spacing: 3px;
-  font-size: 0.9rem;
-  color: #00ffff;
-  text-transform: uppercase;
-  margin-bottom: 0.8rem;
-}
-
-.h-title {
-  font-size: 3rem;
-  margin: 1rem 0;
-  font-weight: 700;
+.cta h2 {
+  font-size: 2.5rem;
+  margin-bottom: 1.2rem;
   background: linear-gradient(90deg, #00c6ff, #7b2ff7);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-.h-sub {
-  font-size: 1.1rem;
-  margin-bottom: 2rem;
-  line-height: 1.6;
+.cta p {
   color: #ccc;
+  margin-bottom: 1.5rem;
 }
 
-/* User Modules */
-.user-modules {
-  padding: 3rem 10%;
-  text-align: center;
+.cta .btn-primary {
+  padding: 1rem 2.5rem;
+  font-weight: bold;
 }
 
-.h-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.5rem;
-  justify-content: center;
-}
-
-.btn {
-  padding: 1rem 2rem;
-  border-radius: 15px;
-  font-weight: 600;
-  text-decoration: none;
-  cursor: pointer;
-  transition: 0.3s;
-  border: none;
-}
-
-.btn-primary {
-  background: linear-gradient(90deg, #00c6ff, #7b2ff7);
-  color: #000;
-  box-shadow: 0 0 15px #00c6ff, 0 0 25px #7b2ff7;
-}
-
-.btn-primary:hover {
-  transform: scale(1.05);
-  box-shadow: 0 0 20px #00c6ff, 0 0 30px #7b2ff7;
-}
-
-/* Trainers Section */
+/* ===== Trainers Section ===== */
 .trainers {
   padding: 3rem 10%;
   text-align: center;
@@ -187,8 +125,7 @@
 .trainer-grid {
   display: grid;
   gap: 1.8rem;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  margin-top: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
 }
 
 .trainer-card {
@@ -197,7 +134,6 @@
   border-radius: 20px;
   padding: 1.5rem;
   transition: transform 0.3s, box-shadow 0.3s;
-  min-height: 180px;
 }
 
 .trainer-card:hover {
@@ -214,14 +150,95 @@
   color: #ccc;
 }
 
-/* Pricing Section */
+/* ===== Gallery Section ===== */
+.gallery {
+  padding: 3rem 10%;
+  text-align: center;
+}
+
+.gallery h2 {
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  background: linear-gradient(90deg, #00c6ff, #7b2ff7);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  justify-items: center;
+}
+
+.gallery-item {
+  width: 100%;
+  aspect-ratio: 16/10; /* slightly bigger */
+  overflow: hidden;
+  border-radius: 15px;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px #00c6ff, 0 0 30px #7b2ff7;
+}
+
+/* Center the 5th image if only 5 items */
+.gallery-item:nth-child(5) {
+  grid-column: 2 / 3;
+}
+
+/* ===== User Modules ===== */
+.user-modules {
+  padding: 3rem 10%;
+  text-align: center;
+}
+
+.user-modules h2 {
+  margin-bottom: 2rem;
+}
+
+.h-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  justify-content: center;
+}
+
+.btn {
+  padding: 1rem 2rem;
+  border-radius: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-primary {
+  background: linear-gradient(90deg, #00c6ff, #7b2ff7);
+  color: #000;
+  box-shadow: 0 0 15px #00c6ff, 0 0 25px #7b2ff7;
+}
+
+.btn-primary:hover {
+  transform: scale(1.05);
+}
+
+/* ===== Pricing Section ===== */
+/* ===== Pricing Section ===== */
 .pricing {
   padding: 3rem 10%;
   text-align: center;
   background: rgba(255,255,255,0.05);
   backdrop-filter: blur(15px);
   border-radius: 20px;
-  margin: 2rem auto;
+  margin: 4rem auto;
 }
 
 .pricing h2 {
@@ -235,20 +252,26 @@
 .pricing-grid {
   display: grid;
   gap: 1.8rem;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  align-items: stretch; /* makes all cards same height */
   margin-top: 2rem;
 }
 
 .pricing-card {
-  padding: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* evenly spaces content */
+  padding: 1.5rem;
   border-radius: 20px;
   transition: transform 0.3s, box-shadow 0.3s;
-  min-height: 220px;
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(15px);
+  min-height: 300px; /* ensures minimum height */
 }
 
-.pricing-card:hover {
-  transform: translateY(-5px) scale(1.05);
-  box-shadow: 0 0 20px #00c6ff, 0 0 25px #7b2ff7;
+.pricing-card.popular {
+  border: 2px solid #00c6ff;
+  box-shadow: 0 0 25px #00c6ff, 0 0 35px #7b2ff7;
 }
 
 .pricing-card h3 {
@@ -268,9 +291,8 @@
 
 .pricing-card ul {
   list-style: none;
-  margin: 0;
+  margin: 0 0 1.2rem 0;
   padding: 0;
-  margin-bottom: 1.2rem;
 }
 
 .pricing-card ul li {
@@ -278,79 +300,23 @@
   color: #ccc;
 }
 
-.pricing-card.popular {
-  border: 2px solid #00c6ff;
-  box-shadow: 0 0 25px #00c6ff, 0 0 35px #7b2ff7;
+.pricing-card a.btn-primary {
+  align-self: center; /* centers the button */
+  margin-top: auto;   /* pushes button to bottom */
 }
 
-/* Footer */
-.footer {
-  text-align: center;
-  padding: 1.5rem;
-  background: rgba(255,255,255,0.05);
-  border-radius: 20px 20px 0 0;
-  font-size: 0.9rem;
-  color: #aaa;
+.pricing-card:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 0 20px #00c6ff, 0 0 25px #7b2ff7;
 }
 
-/* CTA Section – Slightly Bigger & More Emphasis */
-.cta {
-  display: flex;
-  justify-content: center;   /* horizontally center */
-  align-items: center;       /* vertically center if needed */
-  padding: 5rem 10%;         /* increased padding for emphasis */
-  text-align: center;
-}
-
-.cta-text {
-  max-width: 750px;          /* slightly wider box */
-  padding: 2.5rem;           /* more internal spacing */
-  border-radius: 25px;
-  background: rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(22px);
-  box-shadow: 0 10px 40px rgba(0,0,0,0.6);
-  transition: transform 0.3s, box-shadow 0.3s;
-}
-
-.cta-text:hover {
-  transform: scale(1.05);
-  box-shadow: 0 0 30px #00c6ff, 0 0 40px #7b2ff7;
-}
-
-.cta h2 {
-  font-size: 2.5rem;          /* bigger heading */
-  margin-bottom: 1.2rem;
-  background: linear-gradient(90deg, #00c6ff, #7b2ff7);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.cta p {
-  font-size: 1.2rem;          /* slightly larger paragraph */
-  color: #ccc;
-  margin-bottom: 2rem;
-}
-
-.cta .btn-primary {
-  padding: 1rem 2.5rem;       /* larger button for emphasis */
-  font-size: 1.05rem;
-  font-weight: bold;
-  border-radius: 18px;
-  box-shadow: 0 0 18px #00c6ff, 0 0 28px #7b2ff7;
-}
-
-.cta .btn-primary:hover {
-  transform: scale(1.08);
-  box-shadow: 0 0 25px #00c6ff, 0 0 35px #7b2ff7;
-}
-/* FAQ Section */
-.faq {
+/* ===== Quotes Section ===== */
+.quotes {
   padding: 3rem 10%;
   text-align: center;
-  margin: 3rem auto;
 }
 
-.faq h2 {
+.quotes h2 {
   font-size: 2rem;
   margin-bottom: 2rem;
   background: linear-gradient(90deg, #00c6ff, #7b2ff7);
@@ -358,45 +324,34 @@
   -webkit-text-fill-color: transparent;
 }
 
-.faq-list {
-  display: grid;
+.quote-list {
+  display: flex;
+  flex-direction: column;
   gap: 1.5rem;
-  grid-template-columns: 1fr;
-  max-width: 800px;
+  max-width: 700px;
   margin: 0 auto;
 }
 
-.faq-item {
-  background: rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(15px);
-  border-radius: 18px;
-  padding: 1.5rem;
-  text-align: left;
-  transition: transform 0.3s, box-shadow 0.3s;
-  cursor: pointer;
-}
-
-.faq-item:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 0 15px #00c6ff, 0 0 25px #7b2ff7;
-}
-
-.faq-item h3 {
+.quote-list blockquote {
   font-size: 1.2rem;
-  margin-bottom: 0.8rem;
-  color: #00e5ff;
+  font-style: italic;
+  color: #ccc;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 1.5rem;
+  border-radius: 15px;
+  transition: transform 0.3s, box-shadow 0.3s;
 }
 
-.faq-item p {
-  font-size: 1rem;
-  line-height: 1.5;
-  color: #ccc;
+.quote-list blockquote:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px #00c6ff, 0 0 30px #7b2ff7;
+  color: #fff;
 }
-/* FAQ Section */
+
+/* ===== FAQ Section ===== */
 .faq {
   padding: 3rem 10%;
   text-align: center;
-  margin: 3rem auto;
 }
 
 .faq h2 {
@@ -419,8 +374,8 @@
   padding: 1.2rem 1.5rem;
   margin-bottom: 1rem;
   text-align: left;
-  transition: transform 0.3s, box-shadow 0.3s;
   cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
 }
 
 .faq-item:hover {
@@ -429,21 +384,23 @@
 }
 
 .faq-item h3 {
-  font-size: 1.2rem;
   display: flex;
   justify-content: space-between;
-  align-items: center;
   color: #00e5ff;
 }
 
 .faq-item p {
-  font-size: 1rem;
-  line-height: 1.5;
   color: #ccc;
   margin-top: 0.8rem;
 }
 
-.arrow {
-  font-size: 1rem;
-  color: #7b2ff7;
+
+/* ===== Footer ===== */
+.footer {
+  text-align: center;
+  padding: 1.5rem;
+  background: rgba(255,255,255,0.05);
+  border-radius: 20px 20px 0 0;
+  font-size: 0.9rem;
+  color: #aaa;
 }
