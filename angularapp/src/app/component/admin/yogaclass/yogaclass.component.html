@@ -1,1 +1,53 @@
-<p>yogaclass works!</p>
+<div class="yogaclass-container">
+  <h2>Yoga Classes</h2>
+  <p>Manage your yoga classes.</p>
+
+  <!-- Add Class Button -->
+  <button class="btn-add" (click)="openModal()">+ Add Class</button>
+
+  <!-- Classes Table -->
+  <table class="yogaclass-table" *ngIf="yogaClasses.length > 0">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+        <th>Duration (mins)</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let yc of yogaClasses; let i = index">
+        <td>{{ yc.name }}</td>
+        <td>{{ yc.description || '-' }}</td>
+        <td>{{ yc.duration }}</td>
+        <td>
+          <button class="btn-delete" (click)="deleteYogaClass(i)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- No classes message -->
+  <p *ngIf="yogaClasses.length === 0">No yoga classes available.</p>
+
+  <!-- Modal -->
+  <div class="modal" *ngIf="showModal">
+    <div class="modal-content">
+      <h3>Add New Yoga Class</h3>
+
+      <label for="className">Name:</label>
+      <input id="className" type="text" [(ngModel)]="newYogaClass.name" placeholder="Class Name">
+
+      <label for="classDesc">Description:</label>
+      <textarea id="classDesc" [(ngModel)]="newYogaClass.description" placeholder="Description"></textarea>
+
+      <label for="classDuration">Duration (minutes):</label>
+      <input id="classDuration" type="number" [(ngModel)]="newYogaClass.duration" min="1">
+
+      <div class="modal-actions">
+        <button class="btn-add" (click)="addYogaClass()">Add</button>
+        <button class="btn-cancel" (click)="closeModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>

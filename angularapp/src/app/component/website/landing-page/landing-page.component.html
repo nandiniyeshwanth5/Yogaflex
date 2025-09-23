@@ -1,22 +1,26 @@
 <header class="navbar glass">
   <div class="brand">🌿 YogaFlex</div>
   <nav class="nav-links">
-    <a routerLink="/landing" class="btn btn-primary">Home</a>
-    <a routerLink="/features" class="btn btn-primary">Features</a>
-    <a routerLink="/login" class="btn btn-primary">Login</a>
-    <a routerLink="/signup" class="btn btn-primary">Sign Up</a>
+    <a routerLink="/landing">Home</a>
+    <a routerLink="/features">Features</a>
+    <a href="#trainers">Trainers</a>
+    <a href="#pricing">Pricing</a>
+    <a routerLink="/login">Login</a>
+    <a routerLink="/signup">Sign Up</a>
   </nav>
 </header>
 
-<main class="hero">
-  <div class="hero-text glass">
-    <p class="h-eyebrow">FIND YOUR BALANCE</p>
-    <h1 class="h-title">{{ title }}</h1>
-    <p class="h-sub">{{ subtitle }}</p>
+<!-- Call to Action Section -->
+<section class="cta">
+  <div class="cta-text glass">
+    <h2>Start Your Yoga Journey Today</h2>
+    <p>Transform your mind, body, and spirit with expert trainers and flexible classes. Begin your path to balance and wellness now.</p>
+    <a routerLink="/signup" class="btn btn-primary">Join Now</a>
   </div>
-</main>
+</section>
 
-<section class="trainers">
+<!-- Trainers Section -->
+<section class="trainers" id="trainers">
   <h2>Meet Our Trainers</h2>
   <div class="trainer-grid">
     <div class="trainer-card" *ngFor="let trainer of [
@@ -29,12 +33,72 @@
   </div>
 </section>
 
+<!-- User Modules Section -->
 <section class="user-modules">
   <h2>Explore Our Modules</h2>
   <div class="h-actions">
-    <a *ngFor="let module of modules" [routerLink]="['/book', module]" class="btn btn-primary">
+    <button *ngFor="let module of modules" class="btn btn-primary" (click)="openBookingModal(module)">
       {{ module }}
-    </a>
+    </button>
+  </div>
+</section>
+
+<!-- Booking Modal -->
+<app-booking-modal 
+  *ngIf="showBookingModal" 
+  [module]="selectedModule" 
+  (close)="closeBookingModal()">
+</app-booking-modal>
+
+<!-- Pricing Section -->
+<section class="pricing" id="pricing">
+  <h2>Our Plans</h2>
+  <div class="pricing-grid">
+    <div class="pricing-card glass">
+      <h3>Free Trial</h3>
+      <p class="price">₹0</p>
+      <ul>
+        <li>7 Days Access</li>
+        <li>2 Classes per week</li>
+        <li>Online Only</li>
+      </ul>
+      <a routerLink="/signup" class="btn btn-primary">Start Free</a>
+    </div>
+
+    <div class="pricing-card glass popular">
+      <h3>Standard Plan</h3>
+      <p class="price">₹1,499 / month</p>
+      <ul>
+        <li>3 Classes per week</li>
+        <li>Choose any trainer</li>
+        <li>Online + Offline</li>
+      </ul>
+      <a routerLink="/signup" class="btn btn-primary">Get Started</a>
+    </div>
+
+    <div class="pricing-card glass">
+      <h3>Premium Plan</h3>
+      <p class="price">₹3,999 / 3 months</p>
+      <ul>
+        <li>Unlimited Sessions</li>
+        <li>Priority Booking</li>
+        <li>Workshops Included</li>
+      </ul>
+      <a routerLink="/signup" class="btn btn-primary">Go Premium</a>
+    </div>
+  </div>
+</section>
+<!-- FAQ Section -->
+<section class="faq glass" id="faq">
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq-list">
+    <div *ngFor="let item of faqs; let i = index" class="faq-item" (click)="toggleFAQ(i)">
+      <h3>
+        {{ item.question }}
+        <span class="arrow">{{ item.open ? "▲" : "▼" }}</span>
+      </h3>
+      <p *ngIf="item.open">{{ item.answer }}</p>
+    </div>
   </div>
 </section>
 
