@@ -23,12 +23,10 @@
 <section class="trainers" id="trainers">
   <h2>Meet Our Trainers</h2>
   <div class="trainer-grid">
-    <div class="trainer-card" *ngFor="let trainer of [
-      {name:'Jane Doe', desc:'Power Yoga Expert | 5 Years Experience'},
-      {name:'John Smith', desc:'Meditation Coach | 3 Years Experience'}
-    ]">
-      <h3>{{ trainer.name }}</h3>
-      <p>{{ trainer.desc }}</p>
+    <div class="trainer-card" *ngFor="let trainer of trainers">
+      <h3>{{ trainer.name || 'Unnamed Trainer' }}</h3>
+      <p>{{ trainer.specialization || 'General' }} | {{ trainer.experienceYears || 0 }} Years Experience</p>
+      <p>{{ trainer.email || 'No email' }} | {{ trainer.phone || 'No phone' }}</p>
     </div>
   </div>
 </section>
@@ -55,20 +53,37 @@
   </div>
 </section>
 
-<!-- User Modules Section -->
+<!-- Yoga Classes Section -->
 <section class="user-modules">
-  <h2>Explore Our Modules</h2>
+  <h2>Explore Our Yoga Classes</h2>
+  
+  <!-- Debug Info -->
+  <div style="background: rgba(255,255,255,0.1); padding: 10px; margin: 10px 0; border-radius: 5px;">
+    <p><strong>Debug:</strong> Found {{ yogaClasses.length }} yoga classes</p>
+    <p *ngIf="yogaClasses.length === 0">No yoga classes loaded yet...</p>
+    <p *ngIf="yogaClasses.length > 0">First class: {{ yogaClasses[0]?.className || 'Unnamed' }}</p>
+    <p><strong>Trainers:</strong> {{ trainers.length }} trainers loaded</p>
+    <p *ngIf="trainers.length > 0">First trainer: {{ trainers[0]?.name || 'Unnamed' }}</p>
+  </div>
+  
   <div class="h-actions">
-    <button *ngFor="let module of modules" class="btn btn-primary" (click)="openBookingModal(module)">
-      {{ module }}
-    </button>
+    <div *ngFor="let yogaClass of yogaClasses" class="class-card">
+      <h3>{{ yogaClass.className || 'Unnamed Class' }}</h3>
+      <p>{{ yogaClass.description || 'No description available' }}</p>
+      <p><strong>Duration:</strong> {{ yogaClass.duration }} minutes</p>
+      <p><strong>Capacity:</strong> {{ yogaClass.capacity }} people</p>
+      <button class="btn btn-primary" (click)="openBookingModal(yogaClass)">
+        Book {{ yogaClass.className || 'This Class' }}
+      </button>
+    </div>
   </div>
 </section>
 
 <!-- Booking Modal -->
 <app-booking-modal 
-  *ngIf="showBookingModal" 
-  [module]="selectedModule" 
+  *ngIf="showBookingModal && selectedClass" 
+  [yogaClass]="selectedClass"
+  [schedules]="schedules"
   (close)="closeBookingModal()">
 </app-booking-modal>
 

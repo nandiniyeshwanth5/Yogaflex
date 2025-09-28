@@ -2,6 +2,7 @@ package com.example.springapp.controller;
 
 import com.example.springapp.model.Payment;
 import com.example.springapp.service.PaymentService;
+import com.example.springapp.dto.PaymentCreateRequest;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -30,10 +31,10 @@ public class PaymentController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
-    // Create a new payment
+    // Create a new payment (handles both direct Payment objects and frontend DTO)
     @PostMapping
-    public Payment createPayment(@RequestBody Payment payment) {
-        return service.createPayment(payment);
+    public Payment createPayment(@RequestBody PaymentCreateRequest request) {
+        return service.createPaymentFromRequest(request);
     }
 
     // Update an existing payment

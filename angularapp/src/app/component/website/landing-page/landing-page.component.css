@@ -404,3 +404,36 @@
   font-size: 0.9rem;
   color: #aaa;
 }
+
+/* ===== Class Cards ===== */
+.class-card {
+  background: rgba(255,255,255,0.08);
+  border-radius: 15px;
+  padding: 1.5rem;
+  border: 1px solid rgba(255,255,255,0.1);
+  transition: all 0.3s ease;
+  margin-bottom: 1rem;
+}
+
+.class-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0,198,255,0.2);
+  border-color: rgba(0,198,255,0.3);
+}
+
+.class-card h3 {
+  color: #eaf1ff;
+  margin-bottom: 0.5rem;
+  font-size: 1.3rem;
+}
+
+.class-card p {
+  color: #c7d4f5;
+  margin-bottom: 0.3rem;
+  font-size: 0.9rem;
+}
+
+.class-card .btn {
+  margin-top: 1rem;
+  width: 100%;
+}

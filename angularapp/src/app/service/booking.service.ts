@@ -12,7 +12,9 @@ export class BookingService {
 
   getAll(): Observable<Booking[]> { return this.http.get<Booking[]>(this.baseUrl); }
   getById(id: number): Observable<Booking> { return this.http.get<Booking>(`${this.baseUrl}/${id}`); }
-  create(payload: Omit<Booking, 'bookingId'>): Observable<Booking> { return this.http.post<Booking>(this.baseUrl, payload); }
+  create(userId: number, scheduleId: number, payload: Omit<Booking, 'bookingId' | 'userId' | 'scheduleId'>): Observable<Booking> {
+    return this.http.post<Booking>(`${this.baseUrl}/${userId}/${scheduleId}`, payload);
+  }
   update(id: number, payload: Partial<Booking>): Observable<Booking> { return this.http.put<Booking>(`${this.baseUrl}/${id}`, payload); }
   delete(id: number): Observable<void> { return this.http.delete<void>(`${this.baseUrl}/${id}`); }
 }

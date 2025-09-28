@@ -2,6 +2,7 @@ package com.example.springapp.model;
 
 import jakarta.persistence.*;
 import lombok.Data;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import java.util.List;
 
 @Entity
@@ -19,6 +20,7 @@ public class Trainer {
     private String phone;
 
 @OneToMany(mappedBy = "trainer", cascade = CascadeType.ALL, orphanRemoval = true)
+@JsonIgnore
 private List<Schedule> schedules;
 
 

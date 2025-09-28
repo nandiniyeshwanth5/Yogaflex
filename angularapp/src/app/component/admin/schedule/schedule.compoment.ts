@@ -1,13 +1,12 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-
-interface Schedule {
-  time: string;
-  trainer: string;
-  classType: string;
-  seats: number;
-}
+import { ScheduleService } from '../../../service/schedule.service';
+import { TrainerService } from '../../../service/trainer.service';
+import { YogaClassService } from '../../../service/yogaclass.service';
+import { Schedule } from '../../../model/schedule.model';
+import { Trainer } from '../../../model/trainer.model';
+import { YogaClass } from '../../../model/yogaclass.model';
 
 @Component({
   selector: 'app-schedule',
@@ -16,44 +15,84 @@ interface Schedule {
   templateUrl: './schedule.component.html',
   styleUrls: ['./schedule.component.css']
 })
-export class ScheduleComponent {
+export class ScheduleComponent implements OnInit {
   schedules: Schedule[] = [];
+  trainers: Trainer[] = [];
+  classes: YogaClass[] = [];
   showModal = false;
 
-  newSchedule: Schedule = { time: '', trainer: '', classType: '', seats: 0 };
+  // Form model aligned to backend service
+  newSchedule: { classId: number | null; trainerId: number | null; date: string; startTime: string; endTime: string } = {
+    classId: null,
+    trainerId: null,
+    date: '',
+    startTime: '',
+    endTime: ''
+  };
 
-  constructor() {
-    // Load schedules from localStorage
-    const data = localStorage.getItem('schedules');
-    if (data) {
-      this.schedules = JSON.parse(data);
-    }
+  constructor(
+    private scheduleService: ScheduleService,
+    private trainerService: TrainerService,
+    private yogaClassService: YogaClassService
+  ) {}
+
+  ngOnInit(): void {
+    this.loadData();
   }
 
-  openModal() {
-    this.newSchedule = { time: '', trainer: '', classType: '', seats: 0 };
+  loadData(): void {
+    this.scheduleService.getAll().subscribe(s => this.schedules = s);
+    this.trainerService.getAll().subscribe(t => this.trainers = t);
+    this.yogaClassService.getAll().subscribe(c => this.classes = c);
+  }
+
+  openModal(): void {
+    this.newSchedule = { classId: null, trainerId: null, date: '', startTime: '', endTime: '' };
     this.showModal = true;
   }
 
-  closeModal() {
-    this.showModal = false;
-  }
+  closeModal(): void { this.showModal = false; }
 
-  addSchedule() {
-    if (!this.newSchedule.time || !this.newSchedule.trainer || !this.newSchedule.classType || this.newSchedule.seats <= 0) {
+  addSchedule(): void {
+    const { classId, trainerId, date, startTime, endTime } = this.newSchedule;
+    if (!classId || !trainerId || !date || !startTime || !endTime) {
       alert('Please fill all fields correctly.');
       return;
     }
 
-    this.schedules.push({ ...this.newSchedule });
-    localStorage.setItem('schedules', JSON.stringify(this.schedules));
-    this.closeModal();
+    this.scheduleService.create({
+      yogaClassId: classId,
+      trainerId: trainerId,
+      date,
+      startTime,
+      endTime
+    }).subscribe({
+      next: (schedule) => {
+        console.log('✅ Schedule created successfully:', schedule);
+        alert('Schedule created successfully!');
+        this.closeModal();
+        this.loadData();
+      },
+      error: (error) => {
+        console.error('❌ Error creating schedule:', error);
+        alert('Error creating schedule: ' + (error.message || 'Unknown error'));
+      }
+    });
   }
 
-  deleteSchedule(index: number) {
-    if (confirm('Are you sure you want to delete this schedule?')) {
-      this.schedules.splice(index, 1);
-      localStorage.setItem('schedules', JSON.stringify(this.schedules));
-    }
+  deleteSchedule(scheduleId: number): void {
+    if (!confirm('Are you sure you want to delete this schedule?')) return;
+    this.scheduleService.delete(scheduleId).subscribe(() => this.loadData());
+  }
+
+  // Template helpers to avoid strict typing issues when backend returns partial nested objects
+  getTrainerName(s: Schedule): string {
+    const trainer: any = s.trainer;
+    return trainer && (trainer.name ?? '') || '';
+  }
+
+  getClassName(s: Schedule): string {
+    const yogaClass: any = s.yogaClass;
+    return yogaClass && (yogaClass.className ?? '') || '';
   }
 }

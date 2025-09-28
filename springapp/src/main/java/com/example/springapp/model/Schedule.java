@@ -2,6 +2,7 @@ package com.example.springapp.model;
 
 import jakarta.persistence.*;
 import lombok.Data;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.List;  // <-- needed for List<Booking>
@@ -30,5 +31,6 @@ public class Schedule {
 
     // One schedule can have many bookings
     @OneToMany(mappedBy = "schedule", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonIgnore
     private List<Booking> bookings;
 }

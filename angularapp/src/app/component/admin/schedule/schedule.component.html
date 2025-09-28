@@ -7,21 +7,23 @@
   <table class="schedule-table" *ngIf="schedules.length > 0">
     <thead>
       <tr>
-        <th>Time Slot</th>
+        <th>Date</th>
+        <th>Start</th>
+        <th>End</th>
         <th>Trainer</th>
-        <th>Class Type</th>
-        <th>Available Seats</th>
+        <th>Class</th>
         <th>Actions</th>
       </tr>
     </thead>
     <tbody>
       <tr *ngFor="let s of schedules; let i = index">
-        <td>{{ s.time }}</td>
-        <td>{{ s.trainer }}</td>
-        <td>{{ s.classType }}</td>
-        <td>{{ s.seats }}</td>
+        <td>{{ s.date }}</td>
+        <td>{{ s.startTime }}</td>
+        <td>{{ s.endTime }}</td>
+        <td>{{ getTrainerName(s) }}</td>
+        <td>{{ getClassName(s) }}</td>
         <td>
-          <button (click)="deleteSchedule(i)">Delete</button>
+          <button (click)="deleteSchedule(s.scheduleId)">Delete</button>
         </td>
       </tr>
     </tbody>
@@ -31,17 +33,26 @@
   <div class="modal" *ngIf="showModal">
     <div class="modal-content">
       <h3>Add New Class</h3>
-      <label>Time Slot:</label>
-      <input type="text" [(ngModel)]="newSchedule.time" placeholder="e.g., 6:00 AM - 7:00 AM">
+      <label>Yoga Class:</label>
+      <select [(ngModel)]="newSchedule.classId">
+        <option [ngValue]="null">Select class</option>
+        <option *ngFor="let c of classes" [ngValue]="c.classId">{{ c.className }}</option>
+      </select>
 
       <label>Trainer:</label>
-      <input type="text" [(ngModel)]="newSchedule.trainer" placeholder="Trainer Name">
+      <select [(ngModel)]="newSchedule.trainerId">
+        <option [ngValue]="null">Select trainer</option>
+        <option *ngFor="let t of trainers" [ngValue]="t.trainerId">{{ t.name }}</option>
+      </select>
 
-      <label>Class Type:</label>
-      <input type="text" [(ngModel)]="newSchedule.classType" placeholder="Class Type">
+      <label>Date:</label>
+      <input type="date" [(ngModel)]="newSchedule.date">
 
-      <label>Available Seats:</label>
-      <input type="number" [(ngModel)]="newSchedule.seats" min="1">
+      <label>Start Time:</label>
+      <input type="time" [(ngModel)]="newSchedule.startTime">
+
+      <label>End Time:</label>
+      <input type="time" [(ngModel)]="newSchedule.endTime">
 
       <div class="modal-actions">
         <button (click)="addSchedule()">Add</button>

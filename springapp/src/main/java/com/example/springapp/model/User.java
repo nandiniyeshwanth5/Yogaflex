@@ -2,7 +2,8 @@ package com.example.springapp.model;
 
 import jakarta.persistence.*;
 import lombok.Data;
-import java.util.List;  // <-- missing import
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import java.util.List;
 
 @Data
 @Entity
@@ -20,9 +21,11 @@ public class User {
 
     // A user can have many bookings
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonIgnore
     private List<Booking> bookings;
 
     // A user can also have many payments
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonIgnore
     private List<Payment> payments;
 }

@@ -1,12 +1,31 @@
 <div class="payment-container">
   <h2>Payment Management</h2>
-  <p>View, update, and manage payments.</p>
+
+  <!-- Create Payment Form -->
+  <div class="form-grid">
+    <input type="number" placeholder="User ID" [(ngModel)]="newPayment.userId" />
+    <input type="number" placeholder="Booking ID" [(ngModel)]="newPayment.bookingId" />
+    <input type="number" placeholder="Amount" [(ngModel)]="newPayment.amount" />
+    <select [(ngModel)]="newPayment.paymentMethod">
+      <option>UPI</option>
+      <option>Card</option>
+      <option>Cash</option>
+    </select>
+    <input type="datetime-local" placeholder="Payment Date" [(ngModel)]="newPayment.paymentDate" />
+    <select [(ngModel)]="newPayment.status">
+      <option>Success</option>
+      <option>Failed</option>
+      <option>Refund</option>
+    </select>
+    <button (click)="createPayment()">Add Payment</button>
+  </div>
 
   <table class="payment-table">
     <thead>
       <tr>
-        <th>Payment ID</th>
-        <th>User Name</th>
+        <th>ID</th>
+        <th>User</th>
+        <th>Booking</th>
         <th>Amount</th>
         <th>Payment Date</th>
         <th>Status</th>
@@ -15,15 +34,14 @@
     </thead>
     <tbody>
       <tr *ngFor="let p of payments">
-        <td>{{ p.id }}</td>
-        <td>{{ p.userName }}</td>
+        <td>{{ p.paymentId }}</td>
+        <td>{{ p.user?.userId || 'N/A' }}</td>
+        <td>{{ p.booking?.bookingId || 'N/A' }}</td>
         <td>₹{{ p.amount }}</td>
-        <td>{{ p.date }}</td>
-        <td [ngClass]="p.status.toLowerCase()">{{ p.status }}</td>
+        <td>{{ p.paymentDate }}</td>
+        <td>{{ p.status }}</td>
         <td>
-          <button *ngIf="p.status==='Pending'" (click)="markCompleted(p)">Mark Completed</button>
-          <button (click)="viewDetails(p)">View</button>
-          <button *ngIf="p.status==='Completed'" (click)="refundPayment(p)">Refund</button>
+          <button (click)="deletePayment(p.paymentId)">Delete</button>
         </td>
       </tr>
     </tbody>

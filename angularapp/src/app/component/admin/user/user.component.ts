@@ -1,6 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { UserService } from '../../../service/user.service';
+import { User } from '../../../model/user.model';
 
 @Component({
   selector: 'app-user',
@@ -10,8 +12,21 @@ import { FormsModule } from '@angular/forms';
     <div class="user-container">
       <h2>👤 Manage Users</h2>
 
-      <!-- Add User Button -->
-      <button class="add-btn" (click)="addUser()">➕ Add User</button>
+      <!-- Create User Form (aligned with backend) -->
+      <div class="form-grid">
+        <input type="text" placeholder="Name" [(ngModel)]="newUser.name" />
+        <input type="email" placeholder="Email" [(ngModel)]="newUser.email" />
+        <input type="tel" placeholder="Phone" [(ngModel)]="newUser.phone" />
+        <select [(ngModel)]="newUser.membershipType">
+          <option value="" disabled selected>Membership Type</option>
+          <option value="Free">Free</option>
+          <option value="Monthly">Monthly</option>
+          <option value="Yearly">Yearly</option>
+        </select>
+        <input type="password" placeholder="Password" [(ngModel)]="newUser.password" />
+        <button class="add-btn" (click)="createUser()" type="button">➕ Add User</button>
+        <button class="add-btn" (click)="testClick()" type="button" style="background: red;">🧪 Test Click</button>
+      </div>
 
       <!-- Search -->
       <input type="text" placeholder="🔍 Search users..." [(ngModel)]="searchText" />
@@ -20,33 +35,23 @@ import { FormsModule } from '@angular/forms';
       <table>
         <thead>
           <tr>
+            <th>ID</th>
             <th>Name</th>
             <th>Email</th>
-            <th>Role</th>
-            <th>Status</th>
+            <th>Phone</th>
+            <th>Membership</th>
             <th>Actions</th>
           </tr>
         </thead>
         <tbody>
           <tr *ngFor="let user of filteredUsers()">
+            <td>{{ user.userId }}</td>
             <td>{{ user.name }}</td>
             <td>{{ user.email }}</td>
+            <td>{{ user.phone }}</td>
+            <td>{{ user.membershipType }}</td>
             <td>
-              <select [(ngModel)]="user.role" (change)="updateRole(user)">
-                <option>User</option>
-                <option>Trainer</option>
-                <option>Admin</option>
-              </select>
-            </td>
-            <td>
-              <label class="switch">
-                <input type="checkbox" [(ngModel)]="user.active" (change)="toggleStatus(user)">
-                <span class="slider"></span>
-              </label>
-            </td>
-            <td>
-              <button class="edit-btn" (click)="editUser(user)">✏️</button>
-              <button class="delete-btn" (click)="deleteUser(user)">🗑️</button>
+              <button class="delete-btn" (click)="deleteUser(user.userId)">🗑️</button>
             </td>
           </tr>
         </tbody>
@@ -66,6 +71,35 @@ import { FormsModule } from '@angular/forms';
       margin-bottom: 15px;
       color: #eaf1ff;
     }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 2fr 1.6fr 1fr 1.6fr auto; /* name, email, phone, membership, password, button */
+      gap: 12px;
+      margin-bottom: 16px;
+      align-items: center;
+    }
+    .form-grid input,
+    .form-grid select {
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.08);
+      color: #eaf1ff;
+      outline: none;
+      height: 40px;
+      box-sizing: border-box;
+    }
+    .form-grid input::placeholder { color: #c7d4f5; }
+    .form-grid select option { color: #0b142b; }
+    @media (max-width: 900px) {
+      .form-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .form-grid { grid-template-columns: 1fr; }
+      .add-btn { width: 100%; }
+    }
+    .form-grid .add-btn { justify-self: end; height: 40px; padding: 0 16px; }
     .add-btn {
       background: linear-gradient(135deg, #18c29c, #2fb07b);
       color: white;
@@ -96,7 +130,19 @@ import { FormsModule } from '@angular/forms';
       border-radius: 10px;
       overflow: hidden;
       color: #eaf1ff;
+      table-layout: fixed;
     }
+    thead th { white-space: nowrap; }
+    td, th { overflow: hidden; text-overflow: ellipsis; vertical-align: middle; }
+    /* Column widths: ID, Name, Email, Phone, Membership, Actions */
+    thead th:nth-child(1), tbody td:nth-child(1) { width: 80px; text-align: right; }
+    thead th:nth-child(2), tbody td:nth-child(2) { width: 20%; }
+    thead th:nth-child(3), tbody td:nth-child(3) { width: 28%; }
+    thead th:nth-child(4), tbody td:nth-child(4) { width: 18%; }
+    thead th:nth-child(5), tbody td:nth-child(5) { width: 14%; }
+    thead th:nth-child(6), tbody td:nth-child(6) { width: 10%; text-align: center; }
+    /* Long strings wrap gracefully */
+    td:nth-child(2), td:nth-child(3) { word-break: break-word; }
     th, td {
       padding: 12px;
       border-bottom: 1px solid rgba(255,255,255,0.08);
@@ -124,75 +170,70 @@ import { FormsModule } from '@angular/forms';
       cursor: pointer;
       margin-left: 5px;
     }
-    /* Toggle Switch */
-    .switch {
-      position: relative;
-      display: inline-block;
-      width: 40px;
-      height: 20px;
-    }
-    .switch input { display: none; }
-    .slider {
-      position: absolute;
-      cursor: pointer;
-      top: 0; left: 0; right: 0; bottom: 0;
-      background-color: #ccc;
-      transition: 0.4s;
-      border-radius: 20px;
-    }
-    .slider:before {
-      position: absolute;
-      content: "";
-      height: 16px;
-      width: 16px;
-      left: 2px;
-      bottom: 2px;
-      background-color: white;
-      transition: 0.4s;
-      border-radius: 50%;
-    }
-    input:checked + .slider {
-      background-color: #00c6ff;
-    }
-    input:checked + .slider:before {
-      transform: translateX(20px);
-    }
   `]
 })
-export class UserComponent {
+export class UserComponent implements OnInit {
   searchText = '';
-  users = [
-    { name: 'Alice', email: 'alice@example.com', role: 'User', active: true },
-    { name: 'Bob', email: 'bob@example.com', role: 'Trainer', active: false },
-    { name: 'Charlie', email: 'charlie@example.com', role: 'Admin', active: true }
-  ];
+  users: User[] = [];
+  newUser: Omit<User, 'userId'> = {
+    name: '', email: '', phone: '', membershipType: '', password: ''
+  };
 
-  filteredUsers() {
+  constructor(private userService: UserService) {}
+
+  ngOnInit(): void { this.loadUsers(); }
+
+  loadUsers(): void {
+    console.log('Loading users...');
+    this.userService.getAll().subscribe({
+      next: (users) => {
+        console.log('✅ Users loaded successfully:', users);
+        this.users = users;
+      },
+      error: (error) => {
+        console.error('❌ Error loading users:', error);
+        console.error('Error status:', error.status);
+        console.error('Error message:', error.message);
+      }
+    });
+  }
+
+  filteredUsers(): User[] {
+    const q = this.searchText.toLowerCase();
     return this.users.filter(u =>
-      u.name.toLowerCase().includes(this.searchText.toLowerCase()) ||
-      u.email.toLowerCase().includes(this.searchText.toLowerCase())
+      u.name.toLowerCase().includes(q) ||
+      u.email.toLowerCase().includes(q)
     );
   }
 
-  addUser() {
-    alert('Add user modal will open here');
-  }
-
-  editUser(user: any) {
-    alert(`Edit ${user.name}`);
-  }
-
-  deleteUser(user: any) {
-    if (confirm(`Delete ${user.name}?`)) {
-      this.users = this.users.filter(u => u !== user);
+  createUser(): void {
+    const { name, email, phone, membershipType, password } = this.newUser;
+    if (!name || !email || !phone || !membershipType || !password) {
+      alert('Please fill all fields');
+      return;
     }
+    
+    this.userService.create(this.newUser).subscribe({
+      next: (user) => {
+        console.log('✅ User created successfully:', user);
+        alert('User created successfully!');
+        this.newUser = { name: '', email: '', phone: '', membershipType: '', password: '' };
+        this.loadUsers();
+      },
+      error: (error) => {
+        console.error('❌ Error creating user:', error);
+        alert('Error creating user: ' + (error.message || 'Unknown error'));
+      }
+    });
   }
 
-  updateRole(user: any) {
-    console.log(`Role updated: ${user.name} → ${user.role}`);
+  testClick(): void {
+    console.log('Test button clicked!');
+    alert('Test button works!');
   }
 
-  toggleStatus(user: any) {
-    console.log(`${user.name} is now ${user.active ? 'Active' : 'Inactive'}`);
+  deleteUser(userId: number): void {
+    if (!confirm('Delete this user?')) return;
+    this.userService.delete(userId).subscribe(() => this.loadUsers());
   }
 }

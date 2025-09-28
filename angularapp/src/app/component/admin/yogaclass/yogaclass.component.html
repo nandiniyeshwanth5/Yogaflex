@@ -9,19 +9,23 @@
   <table class="yogaclass-table" *ngIf="yogaClasses.length > 0">
     <thead>
       <tr>
+        <th>ID</th>
         <th>Name</th>
         <th>Description</th>
         <th>Duration (mins)</th>
+        <th>Capacity</th>
         <th>Actions</th>
       </tr>
     </thead>
     <tbody>
-      <tr *ngFor="let yc of yogaClasses; let i = index">
-        <td>{{ yc.name }}</td>
+      <tr *ngFor="let yc of yogaClasses">
+        <td>{{ yc.classId }}</td>
+        <td>{{ yc.className }}</td>
         <td>{{ yc.description || '-' }}</td>
         <td>{{ yc.duration }}</td>
+        <td>{{ yc.capacity }}</td>
         <td>
-          <button class="btn-delete" (click)="deleteYogaClass(i)">Delete</button>
+          <button class="btn-delete" (click)="deleteYogaClass(yc.classId)">Delete</button>
         </td>
       </tr>
     </tbody>
@@ -36,13 +40,16 @@
       <h3>Add New Yoga Class</h3>
 
       <label for="className">Name:</label>
-      <input id="className" type="text" [(ngModel)]="newYogaClass.name" placeholder="Class Name">
+      <input id="className" type="text" [(ngModel)]="newYogaClass.className" placeholder="Class Name">
 
       <label for="classDesc">Description:</label>
       <textarea id="classDesc" [(ngModel)]="newYogaClass.description" placeholder="Description"></textarea>
 
       <label for="classDuration">Duration (minutes):</label>
       <input id="classDuration" type="number" [(ngModel)]="newYogaClass.duration" min="1">
+
+      <label for="classCapacity">Capacity:</label>
+      <input id="classCapacity" type="number" [(ngModel)]="newYogaClass.capacity" min="1" placeholder="Number of people">
 
       <div class="modal-actions">
         <button class="btn-add" (click)="addYogaClass()">Add</button>

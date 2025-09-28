@@ -1,10 +1,41 @@
 <div class="modal-backdrop">
   <div class="modal glass">
     <button class="close-btn" (click)="close.emit()">✖</button>
-    <h2>Book {{ module }}</h2>
-    <input type="text" [(ngModel)]="userName" placeholder="Your Name" />
-    <input type="email" [(ngModel)]="email" placeholder="Your Email" />
-  <button class="btn btn-primary" (click)="submitBooking()">Book Now</button>
-  <button class="btn btn-primary" *ngIf="userName && email" (click)="submitBooking()">Proceed</button>
+    <h2>Book {{ yogaClass.className }}</h2>
+    <p>{{ yogaClass.description }}</p>
+    <p><strong>Duration:</strong> {{ yogaClass.duration }} minutes</p>
+    
+    <!-- User Information -->
+    <div class="form-group">
+      <h3>Your Information</h3>
+      <input type="text" [(ngModel)]="userName" placeholder="Your Name" required />
+      <input type="email" [(ngModel)]="email" placeholder="Your Email" required />
+      <input type="tel" [(ngModel)]="phone" placeholder="Your Phone" required />
+    </div>
+
+    <!-- Schedule Selection -->
+    <div class="form-group" *ngIf="getAvailableSchedules().length > 0">
+      <h3>Available Schedules</h3>
+      <div class="schedule-list">
+        <div *ngFor="let schedule of getAvailableSchedules()" 
+             class="schedule-item" 
+             [class.selected]="selectedSchedule === schedule"
+             (click)="selectSchedule(schedule)">
+          <strong>{{ schedule.date }}</strong>
+          <span>{{ schedule.startTime }} - {{ schedule.endTime }}</span>
+          <span>Trainer: {{ schedule.trainer.name }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="getAvailableSchedules().length === 0" class="no-schedules">
+      <p>No schedules available for this class yet.</p>
+    </div>
+
+    <button class="btn btn-primary" 
+            (click)="submitBooking()" 
+            [disabled]="!userName || !email || !phone || !selectedSchedule">
+      Book Now
+    </button>
   </div>
 </div>

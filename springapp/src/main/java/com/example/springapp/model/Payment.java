@@ -2,6 +2,7 @@ package com.example.springapp.model;
 
 import jakarta.persistence.*;
 import lombok.Data;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import java.time.LocalDateTime;
 
@@ -24,7 +25,7 @@ public class Payment {
 
     // getters and setters
     @OneToOne
-@JoinColumn(name = "booking_id", nullable = false)
-private Booking booking;
+    @JoinColumn(name = "booking_id")
+    private Booking booking;
 
 }

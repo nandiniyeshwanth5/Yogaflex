@@ -1,23 +1,27 @@
 <div class="trainer-container">
   <h2>Trainers Management</h2>
 
-  <!-- Add Trainer Form -->
+  <!-- Add Trainer Form (aligned with backend) -->
   <div class="add-form">
     <input type="text" placeholder="Name" [(ngModel)]="newTrainer.name" />
-    <input type="text" placeholder="Specialty" [(ngModel)]="newTrainer.specialty" />
-    <input type="number" placeholder="Experience (years)" [(ngModel)]="newTrainer.experience" />
+    <input type="text" placeholder="Specialization" [(ngModel)]="newTrainer.specialization" />
+    <input type="number" placeholder="Experience (years)" [(ngModel)]="newTrainer.experienceYears" />
+    <input type="email" placeholder="Email" [(ngModel)]="newTrainer.email" />
+    <input type="tel" placeholder="Phone" [(ngModel)]="newTrainer.phone" />
 
     <button (click)="addTrainer()">Add Trainer</button>
   </div>
 
-  <!-- Trainers Table -->
+  <!-- Trainers Table from backend -->
   <table *ngIf="trainers.length > 0" class="trainer-table">
     <thead>
       <tr>
         <th>#</th>
         <th>Name</th>
-        <th>Specialty</th>
+        <th>Specialization</th>
         <th>Experience</th>
+        <th>Email</th>
+        <th>Phone</th>
         <th>Actions</th>
       </tr>
     </thead>
@@ -25,10 +29,12 @@
       <tr *ngFor="let t of trainers; index as i">
         <td>{{ i + 1 }}</td>
         <td>{{ t.name }}</td>
-        <td>{{ t.specialty }}</td>
-        <td>{{ t.experience }} years</td>
+        <td>{{ t.specialization }}</td>
+        <td>{{ t.experienceYears }} years</td>
+        <td>{{ t.email }}</td>
+        <td>{{ t.phone }}</td>
         <td>
-          <button (click)="deleteTrainer(i)">Delete</button>
+          <button (click)="deleteTrainer(t.trainerId)">Delete</button>
         </td>
       </tr>
     </tbody>

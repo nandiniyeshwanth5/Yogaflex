@@ -1,42 +1,73 @@
-import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common'; // <-- import this
-
-interface Payment {
-  id: string;
-  userName: string;
-  amount: number;
-  date: string;
-  status: string;
-}
+import { Component, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { PaymentService } from '../../../service/payment.service';
+import { Payment } from '../../../model/payment.model';
 
 @Component({
   selector: 'app-payment',
   standalone: true,
-  imports: [CommonModule], // <-- add CommonModule here
+  imports: [CommonModule, FormsModule],
   templateUrl: './payment.component.html',
   styleUrls: ['./payment.component.css'],
 })
-export class PaymentComponent {
-  payments: Payment[] = [
-    { id: 'P001', userName: 'Rohit Sharma', amount: 1200, date: '2025-09-01', status: 'Completed' },
-    { id: 'P002', userName: 'Ananya Singh', amount: 800, date: '2025-09-02', status: 'Pending' },
-    { id: 'P003', userName: 'Vikram Mehta', amount: 1500, date: '2025-09-03', status: 'Completed' },
-    { id: 'P004', userName: 'Sneha Rao', amount: 700, date: '2025-09-04', status: 'Failed' },
-    { id: 'P005', userName: 'Arjun Verma', amount: 1200, date: '2025-09-05', status: 'Completed' },
-  ];
+export class PaymentComponent implements OnInit {
+  payments: Payment[] = [];
 
-  markCompleted(payment: Payment) {
-    payment.status = 'Completed';
+  // Form model aligned to backend service DTO
+  newPayment = {
+    userId: null as number | null,
+    bookingId: null as number | null,
+    amount: 0,
+    paymentMethod: 'UPI',
+    paymentDate: '',
+    status: 'Success'
+  };
+
+  constructor(private paymentService: PaymentService) {}
+
+  ngOnInit(): void {
+    this.loadPayments();
   }
 
-  refundPayment(payment: Payment) {
-    if (confirm(`Are you sure you want to refund payment ${payment.id}?`)) {
-      payment.status = 'Refunded';
-      alert(`Payment ${payment.id} has been refunded.`);
+  loadPayments(): void {
+    console.log('Loading payments...');
+    this.paymentService.getAll().subscribe({
+      next: (payments) => {
+        console.log('✅ Payments loaded successfully:', payments);
+        this.payments = payments;
+      },
+      error: (error) => {
+        console.error('❌ Error loading payments:', error);
+        console.error('Error status:', error.status);
+        console.error('Error message:', error.message);
+      }
+    });
+  }
+
+  createPayment(): void {
+    const { userId, bookingId, amount, paymentMethod, paymentDate, status } = this.newPayment;
+    if (!userId || !bookingId || !amount || !paymentMethod || !paymentDate || !status) {
+      alert('Please fill all fields');
+      return;
     }
+    
+    this.paymentService.create({ userId, bookingId, amount, paymentMethod, paymentDate, status }).subscribe({
+      next: (payment) => {
+        console.log('✅ Payment created successfully:', payment);
+        alert('Payment created successfully!');
+        this.newPayment = { userId: null, bookingId: null, amount: 0, paymentMethod: 'UPI', paymentDate: '', status: 'Success' };
+        this.loadPayments();
+      },
+      error: (error) => {
+        console.error('❌ Error creating payment:', error);
+        alert('Error creating payment: ' + (error.message || 'Unknown error'));
+      }
+    });
   }
 
-  viewDetails(payment: Payment) {
-    alert(`Payment Details:\nID: ${payment.id}\nUser: ${payment.userName}\nAmount: ₹${payment.amount}\nDate: ${payment.date}\nStatus: ${payment.status}`);
+  deletePayment(paymentId: number): void {
+    if (!confirm('Delete this payment?')) return;
+    this.paymentService.delete(paymentId).subscribe(() => this.loadPayments());
   }
 }
