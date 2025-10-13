@@ -1,68 +1,198 @@
 .trainer-container {
-  background: rgba(255,255,255,0.06);
-  padding: 25px;
-  border-radius: 12px;
-  border: 1px solid rgba(255,255,255,0.08);
-  box-shadow: 0 8px 22px rgba(0,0,0,0.25);
+  background: rgba(255,255,255,0.08);
+  padding: 2rem;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,0.12);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.3);
   color: #eaf1ff;
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.trainer-container h2 {
+  margin: 0;
+  color: #00e5ff;
+  font-size: 1.8rem;
+  font-weight: 700;
+  text-align: center;
+  text-shadow: 0 0 10px rgba(0, 229, 255, 0.3);
 }
 
 .add-form {
-  display: flex;
-  gap: 10px;
-  margin-bottom: 20px;
+  display: grid;
+  grid-template-columns: 1.5fr 2fr 1fr 2fr 1.5fr auto;
+  gap: 1rem;
+  align-items: stretch;
+  padding: 1.5rem;
+  background: rgba(255,255,255,0.05);
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.1);
 }
 
 .add-form input {
-  padding: 8px;
-  border-radius: 6px;
-  border: 1px solid #ccc;
-  flex: 1;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.15);
+  background: rgba(255,255,255,0.08);
+  color: #eaf1ff;
+  outline: none;
+  transition: all 0.3s ease;
+  font-size: 0.95rem;
+  height: 48px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.add-form input:focus {
+  border-color: #00e5ff;
+  background: rgba(255,255,255,0.15);
+  box-shadow: 0 0 15px rgba(0, 229, 255, 0.2);
+}
+
+.add-form input::placeholder {
+  color: #c7d4f5;
 }
 
 .add-form button {
-  padding: 8px 16px;
-  background: linear-gradient(135deg, #1e88e5, #42a5f5);
-  color: #fff;
-  border: none;
-  border-radius: 8px;
+  background: linear-gradient(135deg, #00c6ff, #7b2ff7);
+  color: white;
+  border: 1px solid rgba(255,255,255,0.08);
+  padding: 0.75rem 1.5rem;
+  border-radius: 10px;
   cursor: pointer;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 20px rgba(0, 198, 255, 0.3);
+  justify-self: stretch;
+  align-self: stretch;
+  height: 48px;
+  width: 100%;
 }
 
 .add-form button:hover {
-  background: #1b2a5a;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 25px rgba(0, 198, 255, 0.4);
+  filter: brightness(1.1);
 }
 
-.trainer-table {
-  width: 100%;
-  border-collapse: collapse;
+/* Clean Trainers List */
+.trainers-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
 }
 
-.trainer-table th,
-.trainer-table td {
-  padding: 12px;
+.trainer-headers {
+  display: grid;
+  grid-template-columns: 1.5fr 1.5fr 1fr 2fr 1.5fr 1fr;
+  gap: 1rem;
+  align-items: center;
+  padding: 1rem;
+  background: linear-gradient(135deg, #00c6ff, #7b2ff7);
+  border-radius: 8px;
+  color: white;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.header-name,
+.header-specialization,
+.header-experience,
+.header-email,
+.header-phone,
+.header-actions {
+  font-size: 0.9rem;
+  font-weight: 600;
   text-align: left;
-  border-bottom: 1px solid #ccc;
 }
 
-.trainer-table th {
-  background: #0d1b3d;
-  color: #fff;
+.header-actions {
+  text-align: center;
 }
 
-.trainer-table tr:hover {
-  background: rgba(0,198,255,0.18);
+.trainer-item {
+  display: grid;
+  grid-template-columns: 1.5fr 1.5fr 1fr 2fr 1.5fr 1fr;
+  gap: 1rem;
+  align-items: center;
+  padding: 1rem;
+  background: transparent;
+  border-radius: 8px;
+  transition: all 0.3s ease;
 }
 
-.trainer-table button {
-  padding: 5px 10px;
-  background: #e63946;
-  color: #fff;
+.trainer-item:hover {
+  background: rgba(255,255,255,0.05);
+}
+
+.trainer-name {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #00e5ff;
+}
+
+.trainer-specialization {
+  color: #eaf1ff;
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.trainer-experience {
+  color: #eaf1ff;
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.trainer-email {
+  color: #eaf1ff;
+  font-size: 0.9rem;
+}
+
+.trainer-phone {
+  color: #eaf1ff;
+  font-size: 0.9rem;
+}
+
+.trainer-actions {
+  text-align: center;
+}
+
+.trainer-actions button {
+  background: linear-gradient(135deg, #ff4757, #ff3742);
+  color: white;
   border: none;
-  border-radius: 5px;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
   cursor: pointer;
+  font-weight: 600;
+  font-size: 0.85rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(255, 71, 87, 0.3);
 }
 
-.trainer-table button:hover {
-  background: #d62828;
+.trainer-actions button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(255, 71, 87, 0.4);
+  filter: brightness(1.1);
+}
+
+
+/* Responsive Design */
+@media (max-width: 900px) {
+  .add-form {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .add-form {
+    grid-template-columns: 1fr;
+  }
+  
+  .add-form button {
+    width: 100%;
+  }
 }

@@ -1,14 +1,8 @@
-<header class="navbar glass">
-  <div class="brand">🌿 YogaFlex</div>
-  <nav class="nav-links">
-    <a routerLink="/landing">Home</a>
-    <a routerLink="/features">Features</a>
-    <a href="#trainers">Trainers</a>
-    <a href="#pricing">Pricing</a>
-    <a routerLink="/login">Login</a>
-    <a routerLink="/signup">Sign Up</a>
-  </nav>
-</header>
+<app-navbar 
+  [yogaClasses]="yogaClasses"
+  [trainers]="trainers"
+  [schedules]="schedules">
+</app-navbar>
 
 <!-- Call to Action Section -->
 <section class="cta">
@@ -20,14 +14,17 @@
 </section>
 
 <!-- Trainers Section -->
-<section class="trainers" id="trainers">
+<section class="trainers glass" id="trainers">
   <h2>Meet Our Trainers</h2>
   <div class="trainer-grid">
-    <div class="trainer-card" *ngFor="let trainer of trainers">
+    <div class="trainer-card" *ngFor="let trainer of trainers; trackBy: trackByTrainerId">
       <h3>{{ trainer.name || 'Unnamed Trainer' }}</h3>
       <p>{{ trainer.specialization || 'General' }} | {{ trainer.experienceYears || 0 }} Years Experience</p>
       <p>{{ trainer.email || 'No email' }} | {{ trainer.phone || 'No phone' }}</p>
     </div>
+  </div>
+  <div *ngIf="trainers.length === 0" class="no-data">
+    <p>No trainers available at the moment.</p>
   </div>
 </section>
 <!-- Gallery Section -->
@@ -54,85 +51,220 @@
 </section>
 
 <!-- Yoga Classes Section -->
-<section class="user-modules">
+<section class="user-modules glass">
   <h2>Explore Our Yoga Classes</h2>
   
-  <!-- Debug Info -->
-  <div style="background: rgba(255,255,255,0.1); padding: 10px; margin: 10px 0; border-radius: 5px;">
-    <p><strong>Debug:</strong> Found {{ yogaClasses.length }} yoga classes</p>
-    <p *ngIf="yogaClasses.length === 0">No yoga classes loaded yet...</p>
-    <p *ngIf="yogaClasses.length > 0">First class: {{ yogaClasses[0]?.className || 'Unnamed' }}</p>
-    <p><strong>Trainers:</strong> {{ trainers.length }} trainers loaded</p>
-    <p *ngIf="trainers.length > 0">First trainer: {{ trainers[0]?.name || 'Unnamed' }}</p>
-  </div>
-  
   <div class="h-actions">
-    <div *ngFor="let yogaClass of yogaClasses" class="class-card">
+    <div *ngFor="let yogaClass of yogaClasses; trackBy: trackByClassId" class="class-card">
       <h3>{{ yogaClass.className || 'Unnamed Class' }}</h3>
       <p>{{ yogaClass.description || 'No description available' }}</p>
       <p><strong>Duration:</strong> {{ yogaClass.duration }} minutes</p>
       <p><strong>Capacity:</strong> {{ yogaClass.capacity }} people</p>
-      <button class="btn btn-primary" (click)="openBookingModal(yogaClass)">
-        Book {{ yogaClass.className || 'This Class' }}
-      </button>
+      <p class="book-info">📚 Use the "Book Classes" menu above to book this class</p>
+    </div>
+  </div>
+  <div *ngIf="yogaClasses.length === 0" class="no-data">
+    <p>No yoga classes available at the moment.</p>
+  </div>
+</section>
+
+<!-- History of Yoga Section -->
+<section class="yoga-history glass">
+  <div class="history-content">
+    <h2>🌿 The Ancient Art of Yoga</h2>
+    <div class="history-timeline">
+      <div class="timeline-item">
+        <div class="timeline-year">5000+ Years</div>
+        <div class="timeline-content">
+          <h3>Ancient Origins</h3>
+          <p>Yoga began in ancient India over 5,000 years ago, with the first written records found in the Rig Veda. The word "yoga" comes from Sanskrit, meaning "to unite" or "to join."</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">200 BCE</div>
+        <div class="timeline-content">
+          <h3>Classical Yoga</h3>
+          <p>Patanjali compiled the Yoga Sutras, creating the foundation of classical yoga philosophy. This text outlined the eight limbs of yoga, guiding practitioners toward enlightenment.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">Today</div>
+        <div class="timeline-content">
+          <h3>Modern Practice</h3>
+          <p>Yoga has evolved into a global phenomenon, practiced by millions worldwide. From physical postures to meditation, yoga offers a complete system for health and spiritual growth.</p>
+        </div>
+      </div>
+    </div>
+    <div class="history-benefits">
+      <h3>✨ Why Practice Yoga?</h3>
+      <div class="benefits-grid">
+        <div class="benefit-item">
+          <span class="benefit-icon">🧘‍♀️</span>
+          <h4>Mental Clarity</h4>
+          <p>Reduce stress and improve focus through mindful movement and breathing.</p>
+        </div>
+        <div class="benefit-item">
+          <span class="benefit-icon">💪</span>
+          <h4>Physical Strength</h4>
+          <p>Build flexibility, balance, and core strength with ancient postures.</p>
+        </div>
+        <div class="benefit-item">
+          <span class="benefit-icon">❤️</span>
+          <h4>Inner Peace</h4>
+          <p>Connect with your inner self and find harmony in daily life.</p>
+        </div>
+        <div class="benefit-item">
+          <span class="benefit-icon">🌟</span>
+          <h4>Spiritual Growth</h4>
+          <p>Explore deeper consciousness and personal transformation.</p>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- Booking Modal -->
-<app-booking-modal 
-  *ngIf="showBookingModal && selectedClass" 
-  [yogaClass]="selectedClass"
-  [schedules]="schedules"
-  (close)="closeBookingModal()">
-</app-booking-modal>
-
-<!-- Pricing Section -->
-<section class="pricing" id="pricing">
-  <h2>Our Plans</h2>
-  <div class="pricing-grid">
-    <div class="pricing-card glass">
-      <h3>Free Trial</h3>
-      <p class="price">₹0</p>
-      <ul>
-        <li>7 Days Access</li>
-        <li>2 Classes per week</li>
-        <li>Online Only</li>
-      </ul>
-      <a routerLink="/signup" class="btn btn-primary">Start Free</a>
+<!-- Inspiring Journey Section -->
+<section class="inspiring-journey glass">
+  <div class="journey-content">
+    <h2>🌟 Your Transformation Awaits</h2>
+    
+    <div class="journey-steps">
+      <div class="step-item">
+        <div class="step-icon">🌱</div>
+        <div class="step-content">
+          <h3>Begin Your Journey</h3>
+          <p>Every master was once a beginner. Take that first step towards a healthier, more balanced you.</p>
+        </div>
+      </div>
+      
+      <div class="step-item">
+        <div class="step-icon">💫</div>
+        <div class="step-content">
+          <h3>Find Your Flow</h3>
+          <p>Discover the rhythm that moves your body and calms your mind. Your unique practice awaits.</p>
+        </div>
+      </div>
+      
+      <div class="step-item">
+        <div class="step-icon">✨</div>
+        <div class="step-content">
+          <h3>Transform Within</h3>
+          <p>Watch as strength, flexibility, and inner peace become your natural state of being.</p>
+        </div>
+      </div>
     </div>
 
-    <div class="pricing-card glass popular">
-      <h3>Standard Plan</h3>
-      <p class="price">₹1,499 / month</p>
-      <ul>
-        <li>3 Classes per week</li>
-        <li>Choose any trainer</li>
-        <li>Online + Offline</li>
-      </ul>
-      <a routerLink="/signup" class="btn btn-primary">Get Started</a>
+    <div class="wisdom-quotes">
+      <div class="quote-card">
+        <div class="quote-text">"Yoga is not about touching your toes, it's about what you learn on the way down."</div>
+        <div class="quote-author">— Jigar Gor</div>
+      </div>
+      
+      <div class="quote-card">
+        <div class="quote-text">"The pose begins when you want to leave it."</div>
+        <div class="quote-author">— Baron Baptiste</div>
+      </div>
+      
+      <div class="quote-card">
+        <div class="quote-text">"Yoga is the perfect opportunity to be curious about who you are."</div>
+        <div class="quote-author">— Jason Crandell</div>
+      </div>
     </div>
 
-    <div class="pricing-card glass">
-      <h3>Premium Plan</h3>
-      <p class="price">₹3,999 / 3 months</p>
-      <ul>
-        <li>Unlimited Sessions</li>
-        <li>Priority Booking</li>
-        <li>Workshops Included</li>
-      </ul>
-      <a routerLink="/signup" class="btn btn-primary">Go Premium</a>
+    <div class="journey-cta">
+      <h3>Ready to Begin?</h3>
+      <p>Join thousands who have already started their transformation</p>
+      <a routerLink="/signup" class="btn btn-primary">Start Your Journey</a>
     </div>
   </div>
 </section>
 
-<!-- Inspiring Quotes Section -->
-<section class="quotes glass">
-  <h2>Inspiring Words</h2>
-  <div class="quote-list">
-    <blockquote>“Yoga is the journey of the self, through the self, to the self.”</blockquote>
-    <blockquote>“Inhale the future, exhale the past.”</blockquote>
-    <blockquote>“The body benefits from movement, and the mind benefits from stillness.”</blockquote>
+<!-- Membership Plans Section -->
+<section class="membership-plans glass">
+  <div class="plans-content">
+    <h2>Choose Your Membership Plan</h2>
+    <p class="plans-subtitle">Unlock exclusive benefits and save on every class</p>
+    <p class="plans-note">✨ Start with our 7-day free trial - no credit card required!</p>
+    
+    <div class="plans-grid">
+      <!-- Free Plan -->
+      <div class="plan-card free-plan">
+        <div class="plan-header">
+          <h3>Free Trial</h3>
+          <div class="plan-price">
+            <span class="price">₹0</span>
+            <span class="period">7 days free</span>
+          </div>
+        </div>
+        <div class="plan-features">
+          <ul>
+            <li>✅ Book any yoga class</li>
+            <li>✅ Access to all trainers</li>
+            <li>✅ Full access for 7 days</li>
+            <li>✅ No credit card required</li>
+            <li>❌ No booking discounts</li>
+            <li>❌ No exclusive benefits</li>
+          </ul>
+        </div>
+        <div class="plan-cta">
+          <a routerLink="/signup" class="btn btn-primary">Start Free Trial</a>
+        </div>
+      </div>
+
+      <!-- Monthly Plan -->
+      <div class="plan-card monthly-plan popular">
+        <div class="popular-badge">Most Popular</div>
+        <div class="plan-header">
+          <h3>Monthly</h3>
+          <div class="plan-price">
+            <span class="price">₹999</span>
+            <span class="period">/month</span>
+          </div>
+        </div>
+        <div class="plan-features">
+          <ul>
+            <li>✅ Book any yoga class</li>
+            <li>✅ Access to all trainers</li>
+            <li>✅ 20% discount on all bookings</li>
+            <li>✅ Monthly wellness tips</li>
+            <li>✅ Early access to new classes</li>
+          </ul>
+        </div>
+        <div class="plan-cta">
+          <a routerLink="/signup" class="btn btn-primary">Choose Monthly</a>
+        </div>
+      </div>
+
+      <!-- Yearly Plan -->
+      <div class="plan-card yearly-plan best-value">
+        <div class="best-value-badge">Best Value</div>
+        <div class="plan-header">
+          <h3>Yearly</h3>
+          <div class="plan-price">
+            <span class="price">₹9,999</span>
+            <span class="period">/year</span>
+          </div>
+          <div class="savings">Save ₹1,989 (40% off)</div>
+        </div>
+        <div class="plan-features">
+          <ul>
+            <li>✅ Book any yoga class</li>
+            <li>✅ Access to all trainers</li>
+            <li>✅ 40% discount on all bookings</li>
+            <li>✅ Weekly wellness tips</li>
+            <li>✅ Early access to new classes</li>
+            <li>✅ Exclusive member workshops</li>
+          </ul>
+        </div>
+        <div class="plan-cta">
+          <a routerLink="/signup" class="btn btn-primary">Choose Yearly</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="plans-note">
+      <p>💡 <strong>Pro Tip:</strong> Yearly members save 40% compared to monthly payments!</p>
+    </div>
   </div>
 </section>
 

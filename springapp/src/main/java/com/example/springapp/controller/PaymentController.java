@@ -10,6 +10,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/payments")
+@CrossOrigin(originPatterns = {"http://localhost:*", "http://127.0.0.1:*"}, allowCredentials = "true")
 public class PaymentController {
     private final PaymentService service;
 
@@ -34,7 +35,14 @@ public class PaymentController {
     // Create a new payment (handles both direct Payment objects and frontend DTO)
     @PostMapping
     public Payment createPayment(@RequestBody PaymentCreateRequest request) {
-        return service.createPaymentFromRequest(request);
+        try {
+            return service.createPaymentFromRequest(request);
+        } catch (RuntimeException ex) {
+            throw new org.springframework.web.server.ResponseStatusException(
+                org.springframework.http.HttpStatus.BAD_REQUEST,
+                ex.getMessage()
+            );
+        }
     }
 
     // Update an existing payment

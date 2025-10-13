@@ -17,4 +17,8 @@ public interface ScheduleRepository extends JpaRepository<Schedule, Long> {
     // Fetch schedules for a specific yoga class
     @Query("SELECT s FROM Schedule s WHERE s.yogaClass.classId = :classId")
     List<Schedule> findByYogaClassId(@Param("classId") Long classId);
+
+    // Fetch all schedules with yoga class and trainer details
+    @Query("SELECT s FROM Schedule s JOIN FETCH s.yogaClass y JOIN FETCH s.trainer t")
+    List<Schedule> findAllWithYogaClassAndTrainer();
 }

@@ -10,7 +10,7 @@ export class ScheduleService {
 
   constructor(private http: HttpClient) {}
 
-  getAll(): Observable<Schedule[]> { return this.http.get<Schedule[]>(this.baseUrl); }
+  getAll(): Observable<Schedule[]> { return this.http.get<Schedule[]>(`${this.baseUrl}/details`); }
   getById(id: number): Observable<Schedule> { return this.http.get<Schedule>(`${this.baseUrl}/${id}`); }
   create(payload: { yogaClassId: number; trainerId: number; date: string; startTime: string; endTime: string }): Observable<Schedule> {
     const body = {

@@ -13,6 +13,7 @@ public class Booking {
     private Long bookingId;
 
     private String bookingStatus; // e.g. CONFIRMED, CANCELLED
+    private String paymentStatus; // e.g. PENDING, SUCCESS, FAILED
 
     // Each booking is made by one user
     @ManyToOne
@@ -22,7 +23,6 @@ public class Booking {
     // Each booking is for one schedule
     @ManyToOne
     @JoinColumn(name = "schedule_id", nullable = false)
-    @JsonIgnore
     private Schedule schedule;
 
     // One booking can have one payment

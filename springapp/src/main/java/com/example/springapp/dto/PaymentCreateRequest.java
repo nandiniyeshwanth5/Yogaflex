@@ -9,6 +9,13 @@ public class PaymentCreateRequest {
     @JsonProperty("booking")
     private BookingReference booking;
     
+    // Also accept flat IDs from clients that don't send nested objects
+    @JsonProperty("userId")
+    private Long userId;
+    
+    @JsonProperty("bookingId")
+    private Long bookingId;
+    
     private double amount;
     private String paymentMethod;
     private String paymentDate;
@@ -37,6 +44,12 @@ public class PaymentCreateRequest {
     
     public BookingReference getBooking() { return booking; }
     public void setBooking(BookingReference booking) { this.booking = booking; }
+    
+    public Long getUserId() { return userId; }
+    public void setUserId(Long userId) { this.userId = userId; }
+    
+    public Long getBookingId() { return bookingId; }
+    public void setBookingId(Long bookingId) { this.bookingId = bookingId; }
     
     public double getAmount() { return amount; }
     public void setAmount(double amount) { this.amount = amount; }

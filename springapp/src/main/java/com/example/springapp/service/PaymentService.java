@@ -38,34 +38,71 @@ public class PaymentService {
         return paymentRepo.save(payment);
     }
 
-    // New method to handle frontend's nested object structure
     public Payment createPaymentFromRequest(PaymentCreateRequest request) {
-        // Find user and booking
-        User user = userRepo.findById(request.getUser().getUserId())
-                .orElseThrow(() -> new RuntimeException("User not found with id " + request.getUser().getUserId()));
-        
-        Booking booking = bookingRepo.findById(request.getBooking().getBookingId())
-                .orElseThrow(() -> new RuntimeException("Booking not found with id " + request.getBooking().getBookingId()));
+        if (request == null) {
+            throw new RuntimeException("Request body is required");
+        }
 
-        // Create payment object
+        // Resolve userId from nested or flat field
+        final Long userId = (request.getUser() != null && request.getUser().getUserId() != null)
+                ? request.getUser().getUserId()
+                : request.getUserId();
+        if (userId == null) {
+            throw new RuntimeException("userId is required (nested user.userId or flat userId)");
+        }
+
+        // Resolve bookingId from nested or flat field
+        final Long bookingId = (request.getBooking() != null && request.getBooking().getBookingId() != null)
+                ? request.getBooking().getBookingId()
+                : request.getBookingId();
+        if (bookingId == null) {
+            throw new RuntimeException("bookingId is required (nested booking.bookingId or flat bookingId)");
+        }
+
+        // Look up entities
+        User user = userRepo.findById(userId)
+                .orElseThrow(() -> new RuntimeException("User not found with id " + userId));
+        Booking booking = bookingRepo.findById(bookingId)
+                .orElseThrow(() -> new RuntimeException("Booking not found with id " + bookingId));
+
+        // Validate required scalar fields
+        if (request.getPaymentMethod() == null || request.getPaymentMethod().trim().isEmpty()) {
+            throw new RuntimeException("paymentMethod is required");
+        }
+        if (request.getStatus() == null || request.getStatus().trim().isEmpty()) {
+            throw new RuntimeException("status is required");
+        }
+        if (request.getAmount() <= 0) {
+            throw new RuntimeException("amount must be greater than 0");
+        }
+
+        // Create payment
         Payment payment = new Payment();
         payment.setUser(user);
         payment.setBooking(booking);
         payment.setAmount(request.getAmount());
-        payment.setPaymentMethod(request.getPaymentMethod());
-        payment.setStatus(request.getStatus());
-        
-        // Parse date string to LocalDateTime
-        if (request.getPaymentDate() != null && !request.getPaymentDate().isEmpty()) {
+        payment.setPaymentMethod(request.getPaymentMethod().trim());
+        payment.setStatus(request.getStatus().trim());
+
+        // Parse date string to LocalDateTime with robustness
+        LocalDateTime paymentDateTime = LocalDateTime.now();
+        if (request.getPaymentDate() != null && !request.getPaymentDate().trim().isEmpty()) {
+            String rawDate = request.getPaymentDate().trim();
             try {
-                payment.setPaymentDate(LocalDateTime.parse(request.getPaymentDate()));
-            } catch (Exception e) {
-                // If parsing fails, use current time
-                payment.setPaymentDate(LocalDateTime.now());
+                // Try ISO first
+                paymentDateTime = LocalDateTime.parse(rawDate);
+            } catch (Exception ignored) {
+                try {
+                    // Try common patterns like "yyyy-MM-dd'T'HH:mm:ss" without nanos
+                    DateTimeFormatter fmt = DateTimeFormatter.ofPattern("yyyy-MM-dd['T'][' ']HH:mm[:ss]");
+                    paymentDateTime = LocalDateTime.parse(rawDate, fmt);
+                } catch (Exception ignoredToo) {
+                    // Fallback to now
+                    paymentDateTime = LocalDateTime.now();
+                }
             }
-        } else {
-            payment.setPaymentDate(LocalDateTime.now());
         }
+        payment.setPaymentDate(paymentDateTime);
 
         return paymentRepo.save(payment);
     }
@@ -92,4 +129,5 @@ public class PaymentService {
     public List<Payment> getPaymentsByBookingId(Long bookingId) {
         return paymentRepo.findByBookingId(bookingId);
     }
+
 }

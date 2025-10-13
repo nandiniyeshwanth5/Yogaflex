@@ -1,41 +1,158 @@
 <div class="modal-backdrop">
   <div class="modal glass">
-    <button class="close-btn" (click)="close.emit()">✖</button>
-    <h2>Book {{ yogaClass.className }}</h2>
-    <p>{{ yogaClass.description }}</p>
-    <p><strong>Duration:</strong> {{ yogaClass.duration }} minutes</p>
-    
-    <!-- User Information -->
-    <div class="form-group">
-      <h3>Your Information</h3>
-      <input type="text" [(ngModel)]="userName" placeholder="Your Name" required />
-      <input type="email" [(ngModel)]="email" placeholder="Your Email" required />
-      <input type="tel" [(ngModel)]="phone" placeholder="Your Phone" required />
+    <div class="modal-header">
+      <h2>Book {{ yogaClass.className }}</h2>
+      <button class="close-btn" (click)="close.emit()" title="Close">✖</button>
     </div>
+    
+    <!-- Two Column Layout -->
+    <div class="modal-content">
+      <!-- LEFT COLUMN: User Info & Schedules -->
+      <div class="left-column">
+        <div class="class-info">
+          <p>{{ yogaClass.description }}</p>
+          <p><strong>Duration:</strong> {{ yogaClass.duration }} minutes</p>
+        </div>
+        
+        <!-- User Information -->
+        <div class="form-group">
+          <h3>Your Information</h3>
+          <input type="text" [(ngModel)]="userName" placeholder="Your Name" required />
+          <input type="email" [(ngModel)]="email" placeholder="Your Email" required />
+          
+        </div>
 
-    <!-- Schedule Selection -->
-    <div class="form-group" *ngIf="getAvailableSchedules().length > 0">
-      <h3>Available Schedules</h3>
-      <div class="schedule-list">
-        <div *ngFor="let schedule of getAvailableSchedules()" 
-             class="schedule-item" 
-             [class.selected]="selectedSchedule === schedule"
-             (click)="selectSchedule(schedule)">
-          <strong>{{ schedule.date }}</strong>
-          <span>{{ schedule.startTime }} - {{ schedule.endTime }}</span>
-          <span>Trainer: {{ schedule.trainer.name }}</span>
+        <!-- Schedule Selection -->
+        <div class="form-group">
+          <h3>Available Schedules</h3>
+          
+          <div class="schedule-list">
+            <div *ngFor="let schedule of getAvailableSchedules(); let i = index" 
+                 class="schedule-item" 
+                 [class.selected]="selectedSchedule === schedule"
+                 [class.unavailable]="!isScheduleAvailable(schedule)"
+                 (click)="selectSchedule(schedule)">
+              <div class="schedule-date">{{ schedule.date }}</div>
+              <div class="schedule-time">{{ schedule.startTime }} - {{ schedule.endTime }}</div>
+              <div class="schedule-trainer">👨‍🏫 {{ schedule.trainer.name }}</div>
+              <div class="schedule-status" [style.color]="getScheduleTextColor(schedule)">
+                <span *ngIf="isScheduleAvailable(schedule)">
+                  <div class="status-text">{{ selectedSchedule === schedule ? '✓ SELECTED' : 'Click to select' }}</div>
+                  <div class="spots-left"><strong>{{ getAvailableSpots(schedule) }} spots left</strong></div>
+                </span>
+                <span *ngIf="!isScheduleAvailable(schedule)" class="fully-booked">
+                  ❌ FULLY BOOKED
+                </span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Show message if no schedules found -->
+          <div *ngIf="getAvailableSchedules().length === 0" class="no-schedules">
+            <p>No schedules available for this class yet. Please check back later.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: Payment -->
+      <div class="right-column">
+        <!-- QUICK PAYMENT SELECTION -->
+        <div class="quick-payment-section">
+          <h3 class="quick-payment-title">⚡ Quick Payment Select ⚡</h3>
+          <div class="quick-payment-buttons">
+            <button type="button" class="quick-payment-btn upi-btn" [class.selected]="paymentMethod === 'UPI'" (click)="selectPaymentMethod('UPI')">📱 UPI</button>
+            <button type="button" class="quick-payment-btn card-btn" [class.selected]="paymentMethod === 'Card'" (click)="selectPaymentMethod('Card')">💳 CARD</button>
+            <button type="button" class="quick-payment-btn cash-btn" [class.selected]="paymentMethod === 'Cash'" (click)="selectPaymentMethod('Cash')">💰 CASH</button>
+          </div>
+        </div>
+
+        <!-- Payment Information -->
+        <div class="form-group">
+          <h3>Payment Information</h3>
+          <div style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+            <p><strong>Class Fee:</strong> ₹{{ classFee }}</p>
+            <p><strong>Duration:</strong> {{ yogaClass.duration }} minutes</p>
+            <p *ngIf="selectedSchedule"><strong>Trainer:</strong> {{ selectedSchedule.trainer.name }}</p>
+            <p *ngIf="!selectedSchedule" style="color: #ffeb3b;"><strong>⚠️ Please select a schedule first</strong></p>
+          </div>
+          
+          <!-- Pricing Information -->
+          <div class="pricing-info">
+            <h4>Pricing</h4>
+            <div class="price-breakdown">
+              <div class="price-item">
+                <span>Base Price:</span>
+                <span>₹{{ yogaClass.price || 500 }}</span>
+              </div>
+              <div class="price-item membership-discount" *ngIf="classFee < (yogaClass.price || 500)">
+                <span>Membership Discount:</span>
+                <span>-₹{{ (yogaClass.price || 500) - classFee }}</span>
+              </div>
+              <div class="price-item total">
+                <span><strong>Total Amount:</strong></span>
+                <span><strong>₹{{ classFee }}</strong></span>
+              </div>
+              <div class="membership-info" *ngIf="classFee === 0">
+                <p style="color: #00e5ff; font-size: 12px; margin-top: 8px;">
+                  🎉 Free class with your Free membership!
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Payment Options -->
+          <div class="payment-options">
+            <h4>Payment Method</h4>
+            <div class="payment-methods">
+              <label class="payment-option" [class.selected]="paymentMethod === 'UPI'" (click)="selectPaymentMethod('UPI')">
+                <input type="radio" name="payment" value="UPI" [checked]="paymentMethod === 'UPI'">
+                <span class="payment-icon">📱</span>
+                <span class="payment-name">UPI</span>
+                <span class="payment-desc">PhonePe, GPay</span>
+              </label>
+              
+              <label class="payment-option" [class.selected]="paymentMethod === 'Card'" (click)="selectPaymentMethod('Card')">
+                <input type="radio" name="payment" value="Card" [checked]="paymentMethod === 'Card'">
+                <span class="payment-icon">💳</span>
+                <span class="payment-name">Card</span>
+                <span class="payment-desc">Credit/Debit</span>
+              </label>
+              
+              <label class="payment-option" [class.selected]="paymentMethod === 'Cash'" (click)="selectPaymentMethod('Cash')">
+                <input type="radio" name="payment" value="Cash" [checked]="paymentMethod === 'Cash'">
+                <span class="payment-icon">💰</span>
+                <span class="payment-name">Cash</span>
+                <span class="payment-desc">Pay at Studio</span>
+              </label>
+            </div>
+          </div>
+          
+          <!-- Compact Payment Summary -->
+          <div style="background: rgba(0,198,255,0.1); padding: 8px; border-radius: 5px; border: 1px solid rgba(0,198,255,0.3); margin-bottom: 10px;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <strong style="color: #00e5ff;">Total: ₹{{ classFee }}</strong>
+              </div>
+              <div style="text-align: right;">
+                <div style="color: #00e5ff; font-size: 12px;">{{ paymentMethod || 'Please select' }}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Compact Missing Fields Warning -->
+        <div *ngIf="!isFormValid()" style="font-size: 12px; color: #ffeb3b; margin: 5px 0; padding: 5px; background: rgba(255, 235, 59, 0.1); border: 1px solid rgba(255, 235, 59, 0.3); border-radius: 3px;">
+          <strong>⚠️ Complete:</strong> {{ getMissingFields().join(', ') }}
+        </div>
+
+        <div class="modal-footer">
+          <button class="btn btn-primary"
+                  (click)="submitBooking()"
+                  [disabled]="isProcessing">
+            {{ isProcessing ? 'Processing...' : 'Book & Pay Now' }}
+          </button>
         </div>
       </div>
     </div>
-
-    <div *ngIf="getAvailableSchedules().length === 0" class="no-schedules">
-      <p>No schedules available for this class yet.</p>
-    </div>
-
-    <button class="btn btn-primary" 
-            (click)="submitBooking()" 
-            [disabled]="!userName || !email || !phone || !selectedSchedule">
-      Book Now
-    </button>
   </div>
 </div>

@@ -20,7 +20,8 @@
           <input type="email" placeholder="Email" [(ngModel)]="email" name="email" required />
         </div>
         <div class="input">
-          <input type="tel" placeholder="Phone Number" [(ngModel)]="phone" name="phone" required />
+          <input type="tel" placeholder="Phone Number (10 digits)" [(ngModel)]="phone" name="phone" 
+                 pattern="[0-9]{10}" maxlength="10" required />
         </div>
         <div class="input">
           <input type="password" placeholder="Password" [(ngModel)]="password" name="password" required />
@@ -29,12 +30,24 @@
           <input type="password" placeholder="Confirm Password" [(ngModel)]="confirmPassword" name="confirmPassword" required />
         </div>
 
+        <!-- Membership Type Selection -->
+        <div class="input">
+          <label for="membershipType" class="label">Membership Type</label>
+          <select id="membershipType" [(ngModel)]="selectedMembershipType" name="membershipType" class="select-input" required>
+            <option value="Free">Free - Basic access</option>
+            <option value="Monthly">Monthly - ₹999/month</option>
+            <option value="Yearly">Yearly - ₹9999/year (Save 17%)</option>
+          </select>
+        </div>
+
         <div class="inline">
-          <span class="helper">Use 8+ chars with letters & numbers.</span>
           <a routerLink="/login">Forgot password?</a>
         </div>
 
-        <button class="btn-primary" type="submit">Create Account</button>
+        <button class="btn-primary" type="submit" [disabled]="loading">
+          <span *ngIf="loading">Creating Account...</span>
+          <span *ngIf="!loading">Create Account</span>
+        </button>
         <div class="helper">Already have an account? <a routerLink="/login">Login</a></div>
       </form>
     </div>

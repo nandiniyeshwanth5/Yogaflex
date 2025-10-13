@@ -34,6 +34,20 @@ public class YogaClassService {
     }
 
     public void deleteYogaClass(Long id) {
+        // First check if the class exists
+        Optional<YogaClass> yogaClassOpt = repo.findById(id);
+        if (yogaClassOpt.isEmpty()) {
+            throw new RuntimeException("Yoga class not found with id: " + id);
+        }
+        
+        YogaClass yogaClass = yogaClassOpt.get();
+        
+        // Check if class has any schedules (which would have bookings)
+        if (yogaClass.getSchedules() != null && !yogaClass.getSchedules().isEmpty()) {
+            throw new RuntimeException("Cannot delete yoga class with existing schedules and bookings. Please delete all schedules first.");
+        }
+        
+        // If no schedules, safe to delete
         repo.deleteById(id);
     }
 }

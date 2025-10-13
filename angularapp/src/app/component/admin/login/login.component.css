@@ -6,13 +6,45 @@
   font-family: "Poppins", sans-serif;
 }
 
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+}
+
 :host {
   display: block;
   min-height: 100vh;
-  background:
-    linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.65)),
-    url('/assets/yogaimage.jpeg') center center / cover no-repeat;
+  width: 100vw;
+  background: 
+    linear-gradient(135deg, #0f0f23 0%, #1a1a2e 25%, #16213e 50%, #0f3460 75%, #533483 100%);
   color: #fff;
+  position: relative;
+  overflow-x: hidden;
+}
+
+:host::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 80%, rgba(0,198,255,0.15) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(123,47,247,0.15) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(0,229,255,0.1) 0%, transparent 50%),
+    radial-gradient(circle at 60% 70%, rgba(83,52,131,0.1) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+  animation: backgroundShift 20s ease-in-out infinite;
+}
+
+@keyframes backgroundShift {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
 }
 
 
@@ -79,6 +111,8 @@
   justify-content: center;
   align-items: center;
   padding: 60px 20px;
+  position: relative;
+  z-index: 1;
 }
 
 /* Card */
@@ -87,6 +121,8 @@
   max-width: 400px;
   width: 100%;
   text-align: center;
+  position: relative;
+  z-index: 2;
 }
 
 .card h2 {
@@ -128,6 +164,35 @@
 .input input:focus {
   background: rgba(53, 51, 51, 0.12);
   box-shadow: 0 0 8px #00ffff;
+}
+
+/* Password Input with Toggle */
+.password-input {
+  position: relative;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.2rem;
+  color: #bbb;
+  padding: 4px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.password-toggle:hover {
+  color: #00ffff;
+  background: rgba(0, 255, 255, 0.1);
+}
+
+.password-input input {
+  padding-right: 45px; /* Make room for the toggle button */
 }
 
 /* Button */
@@ -230,6 +295,21 @@
   border: none;
   background: rgba(255,255,255,0.08);
   color: #fff;
+}
+
+/* Password Info */
+.password-info {
+  margin: 10px 0;
+  padding: 8px 12px;
+  background: rgba(0, 198, 255, 0.1);
+  border: 1px solid rgba(0, 198, 255, 0.2);
+  border-radius: 6px;
+  text-align: center;
+}
+
+.password-info small {
+  color: #00c6ff;
+  font-size: 0.85rem;
 }
 
 /* Footer */

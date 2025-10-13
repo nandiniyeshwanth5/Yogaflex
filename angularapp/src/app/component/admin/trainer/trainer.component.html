@@ -7,38 +7,36 @@
     <input type="text" placeholder="Specialization" [(ngModel)]="newTrainer.specialization" />
     <input type="number" placeholder="Experience (years)" [(ngModel)]="newTrainer.experienceYears" />
     <input type="email" placeholder="Email" [(ngModel)]="newTrainer.email" />
-    <input type="tel" placeholder="Phone" [(ngModel)]="newTrainer.phone" />
+    <input type="tel" placeholder="Phone (10 digits)" [(ngModel)]="newTrainer.phone" 
+           pattern="[0-9]{10}" minlength="10" maxlength="10" 
+           title="Please enter a valid 10-digit phone number" />
 
     <button (click)="addTrainer()">Add Trainer</button>
   </div>
 
-  <!-- Trainers Table from backend -->
-  <table *ngIf="trainers.length > 0" class="trainer-table">
-    <thead>
-      <tr>
-        <th>#</th>
-        <th>Name</th>
-        <th>Specialization</th>
-        <th>Experience</th>
-        <th>Email</th>
-        <th>Phone</th>
-        <th>Actions</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr *ngFor="let t of trainers; index as i">
-        <td>{{ i + 1 }}</td>
-        <td>{{ t.name }}</td>
-        <td>{{ t.specialization }}</td>
-        <td>{{ t.experienceYears }} years</td>
-        <td>{{ t.email }}</td>
-        <td>{{ t.phone }}</td>
-        <td>
-          <button (click)="deleteTrainer(t.trainerId)">Delete</button>
-        </td>
-      </tr>
-    </tbody>
-  </table>
+  <!-- Trainers List from backend -->
+  <div *ngIf="trainers.length > 0" class="trainers-list">
+    <!-- Column Headers -->
+    <div class="trainer-headers">
+      <div class="header-name">Name</div>
+      <div class="header-specialization">Specialization</div>
+      <div class="header-experience">Experience</div>
+      <div class="header-email">Email</div>
+      <div class="header-phone">Phone</div>
+      <div class="header-actions">Actions</div>
+    </div>
+    
+    <div *ngFor="let t of trainers; index as i" class="trainer-item">
+      <div class="trainer-name">{{ t.name }}</div>
+      <div class="trainer-specialization">{{ t.specialization }}</div>
+      <div class="trainer-experience">{{ t.experienceYears }} years</div>
+      <div class="trainer-email">{{ t.email }}</div>
+      <div class="trainer-phone">{{ t.phone }}</div>
+      <div class="trainer-actions">
+        <button (click)="deleteTrainer(t.trainerId)">Delete</button>
+      </div>
+    </div>
+  </div>
 
   <p *ngIf="trainers.length === 0">No trainers added yet.</p>
 </div>

@@ -25,7 +25,6 @@ import { User } from '../../../model/user.model';
         </select>
         <input type="password" placeholder="Password" [(ngModel)]="newUser.password" />
         <button class="add-btn" (click)="createUser()" type="button">➕ Add User</button>
-        <button class="add-btn" (click)="testClick()" type="button" style="background: red;">🧪 Test Click</button>
       </div>
 
       <!-- Search -->
@@ -60,35 +59,52 @@ import { User } from '../../../model/user.model';
   `,
   styles: [`
     .user-container {
-      background: rgba(255,255,255,0.06);
-      padding: 20px;
-      border-radius: 12px;
-      border: 1px solid rgba(255,255,255,0.08);
-      box-shadow: 0 8px 22px rgba(0,0,0,0.25);
+      background: rgba(255,255,255,0.08);
+      padding: 2rem;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.3);
       color: #eaf1ff;
+      backdrop-filter: blur(10px);
     }
     h2 {
-      margin-bottom: 15px;
-      color: #eaf1ff;
+      margin-bottom: 1.5rem;
+      color: #00e5ff;
+      font-size: 1.8rem;
+      font-weight: 700;
+      text-align: center;
+      text-shadow: 0 0 10px rgba(0, 229, 255, 0.3);
     }
     .form-grid {
       display: grid;
       grid-template-columns: 1.4fr 2fr 1.6fr 1fr 1.6fr auto; /* name, email, phone, membership, password, button */
-      gap: 12px;
-      margin-bottom: 16px;
-      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      align-items: stretch;
+      background: rgba(255,255,255,0.05);
+      padding: 1.5rem;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.1);
     }
     .form-grid input,
     .form-grid select {
       width: 100%;
-      padding: 8px 12px;
-      border-radius: 8px;
-      border: 1px solid rgba(255,255,255,0.18);
-      background: rgba(255,255,255,0.08);
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      border: 2px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.1);
       color: #eaf1ff;
       outline: none;
-      height: 40px;
+      height: 48px;
       box-sizing: border-box;
+      transition: all 0.3s ease;
+      font-size: 0.95rem;
+    }
+    .form-grid input:focus,
+    .form-grid select:focus {
+      border-color: #00e5ff;
+      background: rgba(255,255,255,0.15);
+      box-shadow: 0 0 15px rgba(0, 229, 255, 0.2);
     }
     .form-grid input::placeholder { color: #c7d4f5; }
     .form-grid select option { color: #0b142b; }
@@ -99,38 +115,59 @@ import { User } from '../../../model/user.model';
       .form-grid { grid-template-columns: 1fr; }
       .add-btn { width: 100%; }
     }
-    .form-grid .add-btn { justify-self: end; height: 40px; padding: 0 16px; }
+    .form-grid .add-btn { 
+      justify-self: stretch; 
+      align-self: stretch;
+      height: auto;
+      padding: 0.75rem 1.5rem;
+    }
     .add-btn {
-      background: linear-gradient(135deg, #18c29c, #2fb07b);
+      background: linear-gradient(135deg, #00c6ff, #7b2ff7);
       color: white;
       border: none;
-      padding: 8px 14px;
-      border-radius: 8px;
+      padding: 0.75rem 1.5rem;
+      border-radius: 10px;
       cursor: pointer;
       margin-bottom: 10px;
-      box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+      box-shadow: 0 8px 20px rgba(0, 198, 255, 0.3);
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+      height: 48px;
     }
-    .add-btn:hover { filter: brightness(1.05); }
+    .add-btn:hover { 
+      transform: translateY(-2px);
+      box-shadow: 0 12px 25px rgba(0, 198, 255, 0.4);
+      filter: brightness(1.1);
+    }
     input[type="text"] {
       width: 100%;
-      padding: 10px 12px;
-      margin-bottom: 15px;
-      border: 1px solid rgba(255,255,255,0.18);
-      border-radius: 8px;
-      background: rgba(255,255,255,0.08);
+      padding: 0.75rem 1rem;
+      margin-bottom: 1.5rem;
+      border: 2px solid rgba(255,255,255,0.2);
+      border-radius: 10px;
+      background: rgba(255,255,255,0.1);
       color: #eaf1ff;
       outline: none;
+      transition: all 0.3s ease;
+      font-size: 0.95rem;
+    }
+    input[type="text"]:focus {
+      border-color: #00e5ff;
+      background: rgba(255,255,255,0.15);
+      box-shadow: 0 0 15px rgba(0, 229, 255, 0.2);
     }
     input[type="text"]::placeholder { color: #c7d4f5; }
     table {
       width: 100%;
       border-collapse: collapse;
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 10px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px;
       overflow: hidden;
       color: #eaf1ff;
       table-layout: fixed;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
     }
     thead th { white-space: nowrap; }
     td, th { overflow: hidden; text-overflow: ellipsis; vertical-align: middle; }
@@ -144,31 +181,52 @@ import { User } from '../../../model/user.model';
     /* Long strings wrap gracefully */
     td:nth-child(2), td:nth-child(3) { word-break: break-word; }
     th, td {
-      padding: 12px;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
+      padding: 1rem;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
       text-align: left;
     }
     th {
-      background: #145a42;
+      background: linear-gradient(135deg, #00c6ff, #7b2ff7);
       color: #ffffff;
+      font-weight: 600;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.3);
     }
-    tbody tr:nth-child(even) { background: rgba(255,255,255,0.04); }
-    tbody tr:hover { background: rgba(0,198,255,0.18); }
+    tbody tr:nth-child(even) { background: rgba(255,255,255,0.05); }
+    tbody tr:hover { 
+      background: rgba(0,198,255,0.15);
+      transform: scale(1.01);
+      transition: all 0.2s ease;
+    }
     .edit-btn {
-      background: #ffc107;
+      background: linear-gradient(135deg, #ffc107, #ff8c00);
       border: none;
-      padding: 6px 10px;
-      border-radius: 6px;
+      padding: 0.5rem 0.75rem;
+      border-radius: 8px;
       cursor: pointer;
+      color: #000;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(255, 193, 7, 0.3);
+    }
+    .edit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(255, 193, 7, 0.4);
     }
     .delete-btn {
-      background: #dc3545;
+      background: linear-gradient(135deg, #dc3545, #c82333);
       border: none;
-      padding: 6px 10px;
-      border-radius: 6px;
+      padding: 0.5rem 0.75rem;
+      border-radius: 8px;
       color: white;
       cursor: pointer;
-      margin-left: 5px;
+      margin-left: 0.5rem;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(220, 53, 69, 0.3);
+    }
+    .delete-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(220, 53, 69, 0.4);
     }
   `]
 })

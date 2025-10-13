@@ -12,6 +12,7 @@ export class UserService {
 
   getAll(): Observable<User[]> { return this.http.get<User[]>(this.baseUrl); }
   getById(id: number): Observable<User> { return this.http.get<User>(`${this.baseUrl}/${id}`); }
+  getByEmail(email: string): Observable<User> { return this.http.get<User>(`${this.baseUrl}/email/${encodeURIComponent(email)}`); }
   create(payload: Omit<User, 'userId'>): Observable<User> { 
     return this.http.post<User>(this.baseUrl, payload); 
   }

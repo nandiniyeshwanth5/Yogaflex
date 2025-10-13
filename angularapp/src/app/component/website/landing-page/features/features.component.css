@@ -1,6 +1,35 @@
+/* Home Button */
+.home-button-container {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 1000;
+}
+
+.home-button {
+  display: inline-block;
+  padding: 12px 20px;
+  background: linear-gradient(135deg, #00c6ff, #7b2ff7);
+  color: #000;
+  text-decoration: none;
+  border-radius: 25px;
+  font-weight: 600;
+  font-size: 1rem;
+  box-shadow: 0 4px 15px rgba(0, 198, 255, 0.3);
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.home-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 198, 255, 0.4);
+  background: linear-gradient(135deg, #00d4ff, #8b3ff8);
+}
+
 .features {
   width: 100%;
-  min-height: 100vh; /* full viewport height */
+  min-height: 100vh;
   padding: 4rem 2rem;
   color: #fff;
   text-align: center;
@@ -62,16 +91,30 @@
 
 .feature-card button {
   margin-top: 1.5rem;
-  background: linear-gradient(90deg, #00e0ff, #8a2be2);
-  border: none;
-  border-radius: 12px;
-  padding: 0.75rem 1.5rem;
-  color: #fff;
-  font-weight: bold;
-  cursor: pointer;
-  transition: opacity 0.3s ease;
 }
 
-.feature-card button:hover {
-  opacity: 0.85;
+/* Responsive Design */
+@media (max-width: 768px) {
+  .home-button-container {
+    top: 15px;
+    left: 15px;
+  }
+  
+  .home-button {
+    padding: 10px 16px;
+    font-size: 0.9rem;
+  }
+  
+  .features {
+    padding: 2rem 1rem;
+  }
+  
+  .features h2 {
+    font-size: 2rem;
+  }
+  
+  .feature-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
 }

@@ -1,17 +1,17 @@
 /* admin-navbar.component.css */
 .navbar {
   display: flex;
-  justify-content: space-between; /* pushes left and right sides apart */
+  justify-content: space-between;
   align-items: center;
-  background: linear-gradient(135deg, #0d1b3d 0%, #1c3b6b 100%);
-  padding: 14px 32px;
-  color: #fff;
-  font-family: 'Poppins', sans-serif;
-  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+  background: #2d3748;
+  padding: 20px 32px;
+  color: #e2e8f0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
   position: sticky;
   top: 0;
   z-index: 50;
-  backdrop-filter: saturate(140%) blur(6px);
+  border-bottom: 1px solid #4a5568;
 }
 
 /* Left side */
@@ -22,26 +22,31 @@
 }
 
 .navbar-left .logo {
-  font-weight: 700;
-  font-size: 1.35rem;
-  color: #fff;
-  letter-spacing: 0.3px;
+  font-weight: 800;
+  font-size: 1.5rem;
+  color: #ffffff;
+  letter-spacing: -0.5px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .navbar-left a {
   text-decoration: none;
-  color: #f3f6ff;
+  color: #e2e8f0;
   font-weight: 500;
-  padding-bottom: 4px;
-  transition: color 0.25s ease, border-bottom 0.25s ease, opacity 0.25s ease;
-  opacity: 0.9;
+  padding: 8px 16px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  position: relative;
 }
 
 .navbar-left a.active,
 .navbar-left a:hover {
-  color: #ffd166;
-  border-bottom: 2px solid #ffd166;
-  opacity: 1;
+  color: #ffffff;
+  background: rgba(102, 126, 234, 0.2);
+  transform: translateY(-1px);
 }
 
 /* Right side */
@@ -52,25 +57,31 @@
 }
 
 .navbar-right .admin-name {
-  font-weight: 500;
+  font-weight: 600;
+  color: #e2e8f0;
+  background: rgba(102, 126, 234, 0.2);
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.9rem;
 }
 
 .navbar-right button {
-  background: linear-gradient(135deg, #e63946, #ef476f);
+  background: linear-gradient(135deg, #667eea, #764ba2);
   border: none;
-  padding: 9px 18px;
-  border-radius: 8px;
+  padding: 12px 24px;
+  border-radius: 12px;
   color: #fff;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
-  box-shadow: 0 4px 12px rgba(230,57,70,0.35);
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 16px rgba(102, 126, 234, 0.3);
+  font-size: 0.9rem;
 }
 
 .navbar-right button:hover {
-  background: linear-gradient(135deg, #d62828, #e64980);
-  transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(230,57,70,0.45);
+  background: linear-gradient(135deg, #5a67d8, #6b46c1);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(102, 126, 234, 0.4);
 }
 
 .navbar-right button:active {

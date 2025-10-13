@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ScheduleService } from '../../../service/schedule.service';
@@ -33,7 +33,8 @@ export class ScheduleComponent implements OnInit {
   constructor(
     private scheduleService: ScheduleService,
     private trainerService: TrainerService,
-    private yogaClassService: YogaClassService
+    private yogaClassService: YogaClassService,
+    private cdr: ChangeDetectorRef
   ) {}
 
   ngOnInit(): void {
@@ -41,14 +42,31 @@ export class ScheduleComponent implements OnInit {
   }
 
   loadData(): void {
-    this.scheduleService.getAll().subscribe(s => this.schedules = s);
-    this.trainerService.getAll().subscribe(t => this.trainers = t);
-    this.yogaClassService.getAll().subscribe(c => this.classes = c);
+    this.scheduleService.getAll().subscribe({
+      next: (s) => {
+        this.schedules = s;
+        this.cdr.detectChanges(); // Force change detection
+      }
+    });
+    this.trainerService.getAll().subscribe({
+      next: (t) => {
+        this.trainers = t;
+        this.cdr.detectChanges(); // Force change detection
+      }
+    });
+    this.yogaClassService.getAll().subscribe({
+      next: (c) => {
+        this.classes = c;
+        this.cdr.detectChanges(); // Force change detection
+      }
+    });
   }
 
   openModal(): void {
     this.newSchedule = { classId: null, trainerId: null, date: '', startTime: '', endTime: '' };
     this.showModal = true;
+    // Scroll to top of page when modal opens
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   closeModal(): void { this.showModal = false; }
@@ -82,7 +100,16 @@ export class ScheduleComponent implements OnInit {
 
   deleteSchedule(scheduleId: number): void {
     if (!confirm('Are you sure you want to delete this schedule?')) return;
-    this.scheduleService.delete(scheduleId).subscribe(() => this.loadData());
+    this.scheduleService.delete(scheduleId).subscribe({
+      next: () => {
+        this.loadData();
+        alert('Schedule deleted successfully!');
+      },
+      error: (error) => {
+        console.error('Error deleting schedule:', error);
+        alert('Error deleting schedule: ' + (error.message || 'Unknown error'));
+      }
+    });
   }
 
   // Template helpers to avoid strict typing issues when backend returns partial nested objects

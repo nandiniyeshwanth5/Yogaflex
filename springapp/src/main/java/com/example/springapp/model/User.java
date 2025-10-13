@@ -1,6 +1,8 @@
 package com.example.springapp.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
 import lombok.Data;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import java.util.List;
@@ -15,7 +17,11 @@ public class User {
 
     private String name;
     private String email;
+    
+    @Size(min = 10, max = 10, message = "Phone number must be exactly 10 digits")
+    @Pattern(regexp = "^[0-9]+$", message = "Phone number must contain only digits")
     private String phone;
+    
     private String membershipType; // Free, Monthly, Yearly
     private String password;
 

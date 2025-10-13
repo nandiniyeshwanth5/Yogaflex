@@ -18,9 +18,10 @@ public class YogaClass {
     private String description;
     private int duration;  // in minutes
     private int capacity;
+    private Double price;  // class fee in rupees (nullable for backward compatibility)
 
     // One yoga class can have many schedules
-    @OneToMany(mappedBy = "yogaClass", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "yogaClass", cascade = CascadeType.PERSIST)
     @JsonIgnore
     private List<Schedule> schedules;
 

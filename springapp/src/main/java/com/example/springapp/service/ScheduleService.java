@@ -26,6 +26,10 @@ public class ScheduleService {
     public List<Schedule> getAllSchedule() {
         return scheduleRepo.findAll();
     }
+
+    public List<Schedule> getAllSchedulesWithDetails() {
+        return scheduleRepo.findAllWithYogaClassAndTrainer();
+    }
     
     public Optional<Schedule> getScheduleById(Long id) {
         return scheduleRepo.findById(id);

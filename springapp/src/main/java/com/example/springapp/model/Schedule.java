@@ -30,7 +30,7 @@ public class Schedule {
     private LocalTime endTime;
 
     // One schedule can have many bookings
-    @OneToMany(mappedBy = "schedule", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "schedule", cascade = CascadeType.PERSIST)
     @JsonIgnore
     private List<Booking> bookings;
 }

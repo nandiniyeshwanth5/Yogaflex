@@ -1,0 +1,133 @@
+<div class="payment-management-container">
+  <div class="header">
+    <h2>💰 Payment Management</h2>
+    <p>Manage payment status for all bookings</p>
+  </div>
+
+  <!-- Filter Section -->
+  <div class="filter-section">
+    <div class="filter-controls">
+      <label for="statusFilter">Filter by Payment Status:</label>
+      <select id="statusFilter" [(ngModel)]="selectedStatus" (change)="filterByStatus()" class="styled-select">
+        <option value="ALL" style="background: #2a2a3a; color: #eaf1ff;">All Bookings</option>
+        <option value="PENDING" style="background: #2a2a3a; color: #eaf1ff;">Pending Payments</option>
+        <option value="SUCCESS" style="background: #2a2a3a; color: #eaf1ff;">Successful Payments</option>
+        <option value="FAILED" style="background: #2a2a3a; color: #eaf1ff;">Failed Payments</option>
+      </select>
+      
+      <button class="refresh-btn" (click)="refreshData()" [disabled]="isLoading">
+        🔄 Refresh
+      </button>
+    </div>
+    
+    <div class="stats">
+      <div class="stat-card">
+        <span class="stat-number">{{ bookings.length }}</span>
+        <span class="stat-label">Total Bookings</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number">{{ pendingCount }}</span>
+        <span class="stat-label">Pending</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number">{{ successCount }}</span>
+        <span class="stat-label">Success</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number">{{ failedCount }}</span>
+        <span class="stat-label">Failed</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="loading">
+    <div class="spinner"></div>
+    <p>Loading bookings...</p>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="errorMessage" class="error">
+    <p>{{ errorMessage }}</p>
+    <button (click)="loadBookings()">Try Again</button>
+  </div>
+
+  <!-- Bookings Table -->
+  <div *ngIf="!isLoading && !errorMessage" class="bookings-table">
+    <div *ngIf="filteredBookings.length === 0" class="no-data">
+      <p>No bookings found for the selected filter.</p>
+    </div>
+
+    <div *ngIf="filteredBookings.length > 0" class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Booking ID</th>
+            <th>User</th>
+            <th>Class</th>
+            <th>Schedule</th>
+            <th>Trainer</th>
+            <th>Payment Status</th>
+            <th>Booking Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let booking of filteredBookings" class="booking-row">
+            <td class="booking-id">#{{ booking.bookingId }}</td>
+            <td class="user-info">
+              <div class="user-name">{{ getUserName(booking) }}</div>
+              <div class="user-email">{{ getUserEmail(booking) }}</div>
+            </td>
+            <td class="class-info">
+              <div class="class-name">{{ getClassName(booking) }}</div>
+              <div class="class-duration">{{ getClassDuration(booking) }}</div>
+            </td>
+            <td class="schedule-info">
+              <div class="schedule-date">{{ getScheduleDate(booking) }}</div>
+              <div class="schedule-time">{{ getScheduleTime(booking) }}</div>
+            </td>
+            <td class="trainer-info">
+              {{ getTrainerName(booking) }}
+            </td>
+            <td class="payment-status">
+              <span class="status-badge" [style.background-color]="getStatusColor(booking.paymentStatus)">
+                {{ getStatusIcon(booking.paymentStatus) }} {{ booking.paymentStatus }}
+              </span>
+            </td>
+            <td class="booking-status">
+              <span class="status-badge" [style.background-color]="booking.bookingStatus === 'CONFIRMED' ? '#4CAF50' : '#757575'">
+                {{ booking.bookingStatus }}
+              </span>
+            </td>
+            <td class="actions">
+              <div class="action-buttons">
+                <button 
+                  *ngIf="booking.paymentStatus !== 'SUCCESS'"
+                  class="btn-success" 
+                  (click)="updatePaymentStatus(booking.bookingId, 'SUCCESS')"
+                  title="Mark as Success">
+                  ✅ Success
+                </button>
+                <button 
+                  *ngIf="booking.paymentStatus !== 'FAILED'"
+                  class="btn-failed" 
+                  (click)="updatePaymentStatus(booking.bookingId, 'FAILED')"
+                  title="Mark as Failed">
+                  ❌ Failed
+                </button>
+                <button 
+                  *ngIf="booking.paymentStatus !== 'PENDING'"
+                  class="btn-pending" 
+                  (click)="updatePaymentStatus(booking.bookingId, 'PENDING')"
+                  title="Mark as Pending">
+                  ⏳ Pending
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

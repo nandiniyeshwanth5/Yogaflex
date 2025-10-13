@@ -1,0 +1,65 @@
+<header class="navbar glass">
+  <div class="brand">🌿 YogaFlex</div>
+  <nav class="nav-links">
+    <a routerLink="/landing">Home</a>
+    <a routerLink="/features">Features</a>
+    <a href="#trainers">Trainers</a>
+    
+    <!-- Book Classes Dropdown -->
+    <div class="dropdown">
+      <a class="dropdown-toggle" 
+         (click)="toggleDropdown()" 
+         style="cursor: pointer;">📚 Book Classes ({{ yogaClasses.length }})</a>
+      <div class="dropdown-content" 
+           [class.show]="showDropdown"
+           (click)="$event.stopPropagation()">
+        <div *ngIf="yogaClasses.length > 0" class="dropdown-header">
+          <strong>Available Classes ({{ yogaClasses.length }}):</strong>
+        </div>
+        <div class="dropdown-items">
+          <a *ngFor="let yogaClass of yogaClasses" 
+             (click)="openBookingModal(yogaClass); closeDropdown()" 
+             style="cursor: pointer;">
+            {{ yogaClass.className }} - {{ yogaClass.duration }}min
+          </a>
+        </div>
+        <div *ngIf="yogaClasses.length === 0" class="dropdown-item disabled">
+          No classes available
+        </div>
+      </div>
+    </div>
+    
+    <a (click)="openMyBookings()" style="cursor: pointer;">My Bookings</a>
+    
+    <!-- Authentication Links -->
+    <div *ngIf="!isAuthenticated()" class="auth-links">
+      <a routerLink="/login">Login</a>
+      <a routerLink="/signup">Sign Up</a>
+    </div>
+    
+    <!-- User Menu (when authenticated) -->
+    <div *ngIf="isAuthenticated()" class="user-menu">
+      <span class="user-greeting">👋 {{ getCurrentUser()?.name }}</span>
+      <a (click)="logout()" style="cursor: pointer;">Logout</a>
+    </div>
+  </nav>
+</header>
+
+<!-- Booking Modal -->
+<app-booking-modal 
+  *ngIf="showBookingModal && selectedClass" 
+  [yogaClass]="selectedClass"
+  [schedules]="schedules"
+  (close)="closeBookingModal()">
+</app-booking-modal>
+
+<!-- My Bookings Modal -->
+<div *ngIf="showMyBookings" class="modal-overlay" (click)="closeMyBookings()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h2>My Bookings</h2>
+      <button class="close-btn" (click)="closeMyBookings()">×</button>
+    </div>
+    <app-my-bookings></app-my-bookings>
+  </div>
+</div>

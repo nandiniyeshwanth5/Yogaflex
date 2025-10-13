@@ -1,36 +1,82 @@
 
+<div class="booking-container">
+  <h2>Booking Management</h2>
 
-<section class="booking-container">
-  <div class="booking-form">
-    <form (ngSubmit)="onSubmit()">
-      <label for="trainer">Choose Trainer</label>
-      <select id="trainer" [(ngModel)]="trainer" name="trainer" required>
-        <option value="">Select a trainer</option>
-        <option value="Arjun Mehta - Morning Yoga">Arjun Mehta - Morning Yoga</option>
-        <option value="Ananya Sharma - Power Yoga">Ananya Sharma - Power Yoga</option>
-        <option value="Ravikumar - Meditation">Ravikumar - Meditation</option>
-      </select>
+  <!-- Create Booking Form -->
+  <div class="form-section">
+    <h3>Create New Booking</h3>
+    <button class="btn-helper" (click)="addSchedulesForMissingClasses()">
+      📅 Add Schedules For Missing Classes
+    </button>
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="userSelect">Select User:</label>
+        <select id="userSelect" [(ngModel)]="newBooking.userId" required [disabled]="loading.users">
+          <option value="">Select User</option>
+          <option *ngFor="let user of users" [value]="user.userId">
+            {{user.name}} (ID: {{user.userId}})
+          </option>
+        </select>
+        <div *ngIf="loading.users" class="loading-text">Loading users...</div>
+        <div *ngIf="error.users" class="error-text">{{error.users}}</div>
+      </div>
 
-      <label for="slot">Choose Time Slot</label>
-      <select id="slot" [(ngModel)]="slot" name="slot" required>
-        <option value="">Select a slot</option>
-        <option value="6:00 AM - 7:00 AM">6:00 AM - 7:00 AM</option>
-        <option value="7:00 AM - 8:00 AM">7:00 AM - 8:00 AM</option>
-        <option value="8:00 AM - 9:00 AM">8:00 AM - 9:00 AM</option>
-        <option value="6:00 PM - 7:00 PM">6:00 PM - 7:00 PM</option>
-      </select>
+      <div class="form-group">
+        <label for="scheduleSelect">Select Schedule:</label>
+        <select id="scheduleSelect" [(ngModel)]="newBooking.scheduleId" required [disabled]="loading.schedules">
+          <option value="">Select Schedule</option>
+          <option *ngFor="let schedule of schedules" [value]="schedule.scheduleId">
+            Date: {{schedule.date}} | Time: {{schedule.startTime}} - {{schedule.endTime}}
+          </option>
+        </select>
+        <div *ngIf="loading.schedules" class="loading-text">Loading schedules...</div>
+        <div *ngIf="error.schedules" class="error-text">{{error.schedules}}</div>
+      </div>
 
-      <button type="submit" class="btn">Confirm Booking</button>
-    </form>
+      <div class="form-group">
+        <button (click)="createBooking()" [disabled]="loading.users || loading.schedules">
+          ✨ Create Booking
+        </button>
+      </div>
+    </div>
   </div>
 
-  <div class="info">
-    <h3>Why Book with YogaFlex?</h3>
-    <p>
-      Real-time slot availability with instant booking. Stay consistent with your yoga practice 
-      by reserving your spot in advance. Get access to certified trainers and flexible timings 
-      that suit your schedule.
-    </p>
+  <!-- Bookings List -->
+  <div class="table-section">
+    <h3>Existing Bookings</h3>
+    <div *ngIf="loading.bookings" class="loading-text">Loading bookings...</div>
+    <div *ngIf="error.bookings" class="error-text">{{error.bookings}}</div>
+    <table class="bookings-table" *ngIf="!loading.bookings && !error.bookings">
+      <thead>
+        <tr>
+          <th>Booking ID</th>
+          <th>User</th>
+          <th>Schedule</th>
+          <th>Status</th>
+          <th>Payment Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let booking of bookings">
+          <td>{{booking.bookingId}}</td>
+          <td>{{booking.user?.name || 'N/A'}}</td>
+          <td>{{booking.schedule?.date || 'N/A'}} {{booking.schedule?.startTime}} - {{booking.schedule?.endTime}}</td>
+          <td>
+            <span [class]="'status-' + booking.bookingStatus?.toLowerCase()">
+              {{booking.bookingStatus}}
+            </span>
+          </td>
+          <td>
+            <span [class]="'status-' + (booking.paymentStatus || 'pending')?.toLowerCase()">
+              {{booking.paymentStatus || 'Pending'}}
+            </span>
+          </td>
+        </tr>
+        <tr *ngIf="bookings.length === 0">
+          <td colspan="5" class="text-center">No bookings found</td>
+        </tr>
+      </tbody>
+    </table>
   </div>
-</section>
+</div>
 

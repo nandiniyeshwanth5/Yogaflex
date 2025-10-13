@@ -9,6 +9,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/schedules")
+@CrossOrigin(originPatterns = {"http://localhost:*", "http://127.0.0.1:*"}, allowCredentials = "true")
 public class ScheduleController {
 
     private final ScheduleService service;
@@ -21,6 +22,12 @@ public class ScheduleController {
     @GetMapping
     public List<Schedule> getAllSchedules() {
         return service.getAllSchedule();
+    }
+
+    // Get all schedules with full details (includes yogaClass and trainer info)
+    @GetMapping("/details")
+    public List<Schedule> getAllSchedulesWithDetails() {
+        return service.getAllSchedulesWithDetails();
     }
 
     // Get schedule by ID

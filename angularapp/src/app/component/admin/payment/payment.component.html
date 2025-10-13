@@ -3,47 +3,81 @@
 
   <!-- Create Payment Form -->
   <div class="form-grid">
-    <input type="number" placeholder="User ID" [(ngModel)]="newPayment.userId" />
-    <input type="number" placeholder="Booking ID" [(ngModel)]="newPayment.bookingId" />
-    <input type="number" placeholder="Amount" [(ngModel)]="newPayment.amount" />
-    <select [(ngModel)]="newPayment.paymentMethod">
-      <option>UPI</option>
-      <option>Card</option>
-      <option>Cash</option>
-    </select>
-    <input type="datetime-local" placeholder="Payment Date" [(ngModel)]="newPayment.paymentDate" />
-    <select [(ngModel)]="newPayment.status">
-      <option>Success</option>
-      <option>Failed</option>
-      <option>Refund</option>
-    </select>
-    <button (click)="createPayment()">Add Payment</button>
+    <div class="form-group">
+      <input type="number" placeholder="User ID" [(ngModel)]="newPayment.userId" />
+    </div>
+
+    <div class="form-group">
+      <input type="number" placeholder="Booking ID" [(ngModel)]="newPayment.bookingId" [disabled]="loading.bookings" />
+      <div *ngIf="loading.bookings" class="loading-text">Loading bookings...</div>
+      <div *ngIf="error.bookings" class="error-text">{{error.bookings}}</div>
+      <div *ngIf="!loading.bookings && !error.bookings && validBookings.length === 0" class="info-text">
+        No bookings available for payment
+      </div>
+    </div>
+
+    <div class="form-group">
+      <input type="number" placeholder="Amount" [(ngModel)]="newPayment.amount" min="0" />
+    </div>
+
+    <div class="form-group">
+      <select [(ngModel)]="newPayment.paymentMethod">
+        <option value="UPI">UPI</option>
+        <option value="Card">Card</option>
+        <option value="Cash">Cash</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <input type="datetime-local" placeholder="Payment Date" [(ngModel)]="newPayment.paymentDate" />
+    </div>
+
+    <div class="form-group">
+      <select [(ngModel)]="newPayment.status">
+        <option value="Success">Success</option>
+        <option value="Failed">Failed</option>
+        <option value="Refund">Refund</option>
+      </select>
+    </div>
+
+    <button (click)="createPayment()" [disabled]="loading.payments || loading.bookings">
+      Add Payment
+    </button>
   </div>
 
-  <table class="payment-table">
-    <thead>
-      <tr>
-        <th>ID</th>
-        <th>User</th>
-        <th>Booking</th>
-        <th>Amount</th>
-        <th>Payment Date</th>
-        <th>Status</th>
-        <th>Actions</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr *ngFor="let p of payments">
-        <td>{{ p.paymentId }}</td>
-        <td>{{ p.user?.userId || 'N/A' }}</td>
-        <td>{{ p.booking?.bookingId || 'N/A' }}</td>
-        <td>₹{{ p.amount }}</td>
-        <td>{{ p.paymentDate }}</td>
-        <td>{{ p.status }}</td>
-        <td>
-          <button (click)="deletePayment(p.paymentId)">Delete</button>
-        </td>
-      </tr>
-    </tbody>
-  </table>
+  <div class="table-section">
+    <h3>Payment History</h3>
+    <div *ngIf="loading.payments" class="loading-text">Loading payments...</div>
+    <div *ngIf="error.payments" class="error-text">{{error.payments}}</div>
+
+    <table class="payment-table" *ngIf="!loading.payments && !error.payments">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>User</th>
+          <th>Booking</th>
+          <th>Amount</th>
+          <th>Payment Date</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let p of payments">
+          <td>{{ p.paymentId }}</td>
+          <td>{{ p.user.userId }}</td>
+          <td>{{ p.booking.bookingId }}</td>
+          <td>₹{{ p.amount }}</td>
+          <td>{{ p.paymentDate | date:'medium' }}</td>
+          <td [class]="p.status.toLowerCase()">{{ p.status }}</td>
+          <td>
+            <button (click)="deletePayment(p.paymentId)">Delete</button>
+          </td>
+        </tr>
+        <tr *ngIf="payments.length === 0">
+          <td colspan="7" class="text-center">No payments found</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 </div>
